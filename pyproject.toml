@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preparador-entrevistas"
+version = "0.1.0"
+description = "Módulo 5 do ecossistema \"Do diploma ao primeiro emprego\": preparador de entrevistas (Agno)"
+requires-python = ">=3.10"
+dependencies = [
+    "carreira-contratos>=1.0,<2",
+    "agno==3.2.0",
+    "fastapi[standard]>=0.115",
+    "sqlalchemy[asyncio]>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+groq = ["groq"]
+google = ["google-genai"]
+ollama = ["ollama"]
+testes = ["pytest", "httpx"]
+
+[project.scripts]
+preparador-entrevistas = "preparador_entrevistas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

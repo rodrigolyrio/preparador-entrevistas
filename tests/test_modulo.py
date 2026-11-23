@@ -1,0 +1,93 @@
+import json
+
+import pytest
+
+from carreira_contratos import PlanoPreparacaoEntrevista, salvar
+from preparador_entrevistas import cli
+from preparador_entrevistas.fidelidade import verificar_plano
+from preparador_entrevistas.metricas import cobertura_requisitos
+from preparador_entrevistas.modelos import RascunhoPlano
+from preparador_entrevistas.servico import ErroFidelidade, SessaoInexistente
+
+from conftest import rascunho_plano
+
+
+def test_fidelidade_aceita_resposta_do_formando(cv):
+    fala = "Na monitoria de Banco de Dados eu ajudei colegas com consultas SQL."
+    ok = RascunhoPlano.model_validate_json(rascunho_plano())
+    assert verificar_plano(ok, fala, cv) == []
+
+
+def test_fidelidade_barra_experiencia_inventada(cv):
+    inventado = RascunhoPlano.model_validate_json(rascunho_plano("Liderei uma equipe de dez pessoas migrando o data warehouse para Snowflake na Amazon."))
+    problemas = verificar_plano(inventado, "Ajudei colegas na monitoria.", cv)
+    assert problemas and "não relatou" in problemas[0]
+
+
+def test_fidelidade_plano_vazio(cv):
+    assert verificar_plano(RascunhoPlano(perguntas=[]), "", cv) == ["O plano não tem nenhuma pergunta."]
+
+
+def test_conversa_e_plano(fabrica, cv, vaga):
+    servico, modelo = fabrica("Perguntas prováveis: ...", "Boa! Conte sua experiência.", rascunho_plano())
+    id_sessao, msg = servico.iniciar(vaga, cv)
+    assert msg == "Perguntas prováveis: ..."
+    assert servico.conversar(id_sessao, "Na monitoria de Banco de Dados eu ajudei colegas com consultas SQL.") == "Boa! Conte sua experiência."
+    plano = servico.plano(id_sessao)
+    assert isinstance(plano, PlanoPreparacaoEntrevista)
+    assert plano.id_vaga == "vt01" and plano.cabecalho.modulo == "preparador_entrevistas" and plano.cabecalho.id_formando == "t01"
+
+
+def test_plano_corrige_invencao(fabrica, cv, vaga):
+    inventado = rascunho_plano("Trabalhei cinco anos na Google como engenheira de machine learning sênior.")
+    servico, modelo = fabrica("Olá", "Ok", inventado, rascunho_plano())
+    id_sessao, _ = servico.iniciar(vaga, cv)
+    servico.conversar(id_sessao, "Na monitoria de Banco de Dados eu ajudei colegas com consultas SQL.")
+    servico.plano(id_sessao)
+    assert modelo.chamadas == 4
+
+
+def test_plano_desiste_apos_tentativas(fabrica, cv, vaga):
+    inventado = rascunho_plano("Trabalhei cinco anos na Google como engenheira de machine learning sênior.")
+    servico, _ = fabrica("Olá", inventado, inventado)
+    id_sessao, _ = servico.iniciar(vaga, cv)
+    with pytest.raises(ErroFidelidade):
+        servico.plano(id_sessao)
+
+
+def test_sessao_inexistente(fabrica):
+    servico, _ = fabrica()
+    with pytest.raises(SessaoInexistente):
+        servico.conversar("nao-existe", "oi")
+
+
+def test_cobertura_requisitos(vaga):
+    plano = PlanoPreparacaoEntrevista.model_validate({
+        "cabecalho": vaga.cabecalho.model_dump(mode="json"), "id_vaga": "vt01", **json.loads(rascunho_plano())})
+    # SQL aparece nas perguntas; Power BI não aparece (só "Medidas DAX")
+    assert cobertura_requisitos(plano, vaga) == 0.5
+
+
+def test_cli_conversar(fabrica, cv, vaga, tmp_path, monkeypatch):
+    servico, _ = fabrica("Perguntas...", "Ajustada.", rascunho_plano())
+    monkeypatch.setattr(cli, "criar_servico", lambda: (servico, None))
+    salvar(vaga, tmp_path / "vaga.json")
+    salvar(cv, tmp_path / "cv.json")
+    falas = iter(["Na monitoria de Banco de Dados eu ajudei colegas com consultas SQL.", "/fim"])
+    args = cli.argparse.Namespace(entrada=[tmp_path / "vaga.json", tmp_path / "cv.json"], saida=tmp_path / "plano.json")
+    assert cli.cmd_conversar(args, entrada=lambda _: next(falas)) == 0
+    PlanoPreparacaoEntrevista.model_validate(json.loads((tmp_path / "plano.json").read_text(encoding="utf-8")))
+
+
+def test_cli_sem_vaga(cv, tmp_path):
+    salvar(cv, tmp_path / "cv.json")
+    assert cli.main(["conversar", "--entrada", str(tmp_path / "cv.json"), "--saida", str(tmp_path / "p.json")]) == 2
+
+
+def test_config_exige_modelo(monkeypatch, tmp_path, vaga, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("MODELO_LLM", raising=False)
+    monkeypatch.setattr("preparador_entrevistas.config.load_dotenv", lambda *a, **k: None)
+    salvar(vaga, tmp_path / "vaga.json")
+    assert cli.main(["conversar", "--entrada", "vaga.json", "--saida", "p.json"]) == 2
+    assert "MODELO_LLM" in capsys.readouterr().err

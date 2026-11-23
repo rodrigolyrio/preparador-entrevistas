@@ -1,0 +1,78 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "preparador_entrevistas",
+    "gerado_em": "2026-11-23T20:44:58.381540-03:00",
+    "id_formando": "f01"
+  },
+  "id_vaga": "vf01",
+  "perguntas": [
+    {
+      "pergunta": "Como você construiu e manteve painéis de indicadores de entregas em projetos anteriores?",
+      "tipo": "tecnica",
+      "competencia": "Power BI / visualização de dados",
+      "o_que_se_avalia": "Experiência prática com construção, atualização e manutenção de dashboards, escolha de métricas e interpretação de resultados.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Descreva uma consulta SQL que você escreveu para extrair informações críticas.",
+      "tipo": "tecnica",
+      "competencia": "SQL",
+      "o_que_se_avalia": "Capacidade de formular consultas corretas, uso de joins, filtros, agregações e otimização.",
+      "resposta_formando": "Eu explicava como montar a consulta passo a passo e conferia com o aluno se a resposta fazia sentido.",
+      "feedback": "Boa descrição da ação: explicação passo a passo e checagem com o aluno. Ainda falta explicitar o resultado concreto da sua intervenção, como feedback positivo ou sucesso na atividade do aluno."
+    },
+    {
+      "pergunta": "Fale sobre um momento em que precisou analisar o desempenho de uma operação e quais insights gerou.",
+      "tipo": "situacional",
+      "competencia": "Análise de desempenho / pensamento analítico",
+      "o_que_se_avalia": "Capacidade de identificar métricas relevantes, analisar dados e transformar em recomendações práticas.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você utiliza Python para tratamento e preparação de dados?",
+      "tipo": "tecnica",
+      "competencia": "Python / pandas",
+      "o_que_se_avalia": "Uso de bibliotecas para limpeza, transformação e visualização de dados; boas práticas de código.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Conte uma situação em que teve que aprender ou aplicar uma ferramenta nova (ex.: Power BI, Git).",
+      "tipo": "comportamental",
+      "competencia": "Aprendizado rápido / adaptabilidade",
+      "o_que_se_avalia": "Disposição e método para adquirir novas competências e aplicá‑las em projetos reais.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você aplica estatística descritiva em seus projetos de análise de dados?",
+      "tipo": "tecnica",
+      "competencia": "Estatística",
+      "o_que_se_avalia": "Conhecimento de medidas de tendência central, dispersão, e capacidade de interpretar resultados.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Por que você quer trabalhar na Vértice Logística e como sua formação contribui para a área de Inteligência Operacional?",
+      "tipo": "sobre_empresa",
+      "competencia": "Alinhamento de carreira",
+      "o_que_se_avalia": "Motivação, conhecimento da empresa e como as habilidades do candidato atendem às necessidades da vaga.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você utiliza o Git no controle de versões dos seus projetos de análise de dados?",
+      "tipo": "tecnica",
+      "competencia": "Git",
+      "o_que_se_avalia": "Entendimento de fluxo de trabalho com branches, commits, pull requests e resolução de conflitos.",
+      "resposta_formando": null,
+      "feedback": null
+    }
+  ],
+  "topicos_revisao": [],
+  "perguntas_ao_entrevistador": [],
+  "checklist": []
+}
