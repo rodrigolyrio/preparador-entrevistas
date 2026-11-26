@@ -82,5 +82,9 @@ class IniciarSimulacao(BaseModel):
     numero_perguntas: int = Field(default=5, ge=1, le=20)
 
 
+class IniciarSimulacaoDaSessao(BaseModel):
+    numero_perguntas: int = Field(default=5, ge=1, le=20)
+
+
 class RespostaSimulacao(BaseModel):
     resposta: str
