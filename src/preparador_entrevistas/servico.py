@@ -2,19 +2,31 @@
 
 import json
 import uuid
+from pathlib import Path
 from typing import Optional, Union
 
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
 from agno.models.base import Model
+from pydantic import ValidationError
 
-from carreira_contratos import Curriculo, PlanoPreparacaoEntrevista, VagaAlvo, novo_cabecalho
+from carreira_contratos import (
+    Curriculo,
+    PerguntaAvaliada,
+    PlanoPreparacaoEntrevista,
+    RelatorioEntrevista,
+    VagaAlvo,
+    novo_cabecalho,
+)
 
 from .fidelidade import verificar_plano
-from .modelos import RascunhoPlano
+from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano
+from .notas import nota_geral, notas_por_competencia, proxima_dificuldade
 
 MODULO = "preparador_entrevistas"
 ID_AGENTE_COACH = "preparador-coach"
+ID_AGENTE_ENTREVISTADOR = "preparador-entrevistador"
+ID_AGENTE_AVALIADOR = "preparador-avaliador"
 
 REGRAS = [
     "Escreva em português do Brasil, com tom respeitoso e encorajador.",
@@ -43,10 +55,23 @@ def _contexto(vaga: VagaAlvo, cv: Optional[Curriculo]) -> str:
     return "\n".join(partes)
 
 
+def _pergunta_estruturada(conteudo: object, dificuldade: str) -> dict:
+    if isinstance(conteudo, RascunhoPergunta):
+        dado = conteudo
+    else:
+        texto = str(conteudo).strip()
+        try:
+            dado = RascunhoPergunta.model_validate_json(texto)
+        except ValidationError:
+            dado = RascunhoPergunta(pergunta=texto, dificuldade=dificuldade)
+    return dado.model_dump(mode="json")
+
+
 class Servico:
     def __init__(self, modelo: Union[Model, str], db: SqliteDb, telemetria: bool = False, tentativas_fidelidade: int = 2):
         comum = dict(model=modelo, telemetry=telemetria, retries=3, delay_between_retries=5, exponential_backoff=True)
         self.tentativas_fidelidade = tentativas_fidelidade
+        self.db = db
         self.coach = Agent(
             id=ID_AGENTE_COACH, name="Coach de entrevistas", db=db,
             description="Prepara o formando para a entrevista de uma vaga específica.",
@@ -71,6 +96,45 @@ class Servico:
             ] + REGRAS,
             output_schema=RascunhoPlano, **comum,
         )
+        self.entrevistador = Agent(
+            id=ID_AGENTE_ENTREVISTADOR,
+            name="Entrevistador",
+            db=db,
+            description="Conduz uma simulação de entrevista adaptando a dificuldade.",
+            instructions=[
+                "Você é um entrevistador realista de processos seletivos.",
+                "Faça exatamente uma pergunta por vez, em português do Brasil.",
+                "Use apenas a vaga, o currículo e a resposta atual do candidato.",
+                "Ajuste a dificuldade solicitada: facil = conceitos básicos; media = aplicação prática; dificil = aprofundamento e análise.",
+                "Não forneça a resposta, não avalie a resposta do candidato e não revele notas.",
+                "Pergunte sobre uma competência relevante da vaga.",
+                "Responda com uma pergunta simples, sem títulos, listas ou explicações.",
+            ] + REGRAS,
+            add_session_state_to_context=True,
+            add_history_to_context=True,
+            num_history_runs=20,
+            output_schema=RascunhoPergunta,
+            **comum,
+        )
+        rubrica = (Path(__file__).resolve().parents[2] / "base_conhecimento" / "rubrica_entrevista.md")
+        texto_rubrica = rubrica.read_text(encoding="utf-8") if rubrica.exists() else ""
+        self.rubrica = texto_rubrica
+        self.avaliador = Agent(
+            id=ID_AGENTE_AVALIADOR,
+            name="Avaliador da simulação",
+            description="Avalia uma resposta usando exclusivamente a pergunta atual e a rubrica.",
+            instructions=[
+                "Você é um avaliador isolado de uma única resposta.",
+                "Use somente a pergunta atual, a resposta atual e a rubrica fornecidas no prompt.",
+                "Não use memória de perguntas anteriores, notas anteriores ou qualquer outro contexto.",
+                "Avalie somente o conteúdo em relação à competência da pergunta.",
+                "Não considere idade, gênero, origem, aparência, sotaque ou atributos pessoais.",
+                "Atribua uma nota inteira de 0 a 10.",
+                "Escreva feedback breve indicando explicitamente o que manter e o que melhorar.",
+            ],
+            output_schema=RascunhoAvaliacao,
+            **comum,
+        )
 
     # ------------------------------------------------------------- conversação
 
@@ -94,6 +158,168 @@ class Servico:
         if "vaga_alvo" not in estado:
             raise SessaoInexistente(id_sessao)
         return estado
+
+    # ------------------------------------------------------ simulação e avaliação
+
+    def iniciar_simulacao(
+        self,
+        vaga: VagaAlvo,
+        cv: Optional[Curriculo] = None,
+        numero_perguntas: int = 5,
+    ) -> tuple[str, str]:
+        if numero_perguntas < 1 or numero_perguntas > 20:
+            raise ValueError("numero_perguntas deve estar entre 1 e 20")
+
+        id_sessao = str(uuid.uuid4())
+        estado = {
+            "vaga_alvo": vaga.model_dump(mode="json"),
+            "curriculo": cv.model_dump(mode="json") if cv else None,
+            "numero_perguntas": numero_perguntas,
+            "pergunta_atual": None,
+            "dificuldade": "media",
+            "perguntas_avaliadas": [],
+        }
+        prompt = (
+            _contexto(vaga, cv)
+            + "\n\nInicie uma simulação com uma pergunta de entrevista de dificuldade media."
+            + "\nEscolha uma competência relevante da vaga."
+        )
+        saida = self.entrevistador.run(
+            prompt,
+            session_id=id_sessao,
+            session_state=estado,
+        )
+        atual = _pergunta_estruturada(saida.content, "media")
+        atual["dificuldade"] = atual.get("dificuldade") or "media"
+        pergunta = atual["pergunta"]
+        estado["pergunta_atual"] = atual
+        self.entrevistador.update_session_state(estado, session_id=id_sessao)
+        return id_sessao, pergunta
+
+    def _estado_simulacao(self, id_sessao: str) -> dict:
+        if self.entrevistador.get_session(session_id=id_sessao) is None:
+            raise SessaoInexistente(id_sessao)
+        estado = self.entrevistador.get_session_state(session_id=id_sessao) or {}
+        if "vaga_alvo" not in estado:
+            raise SessaoInexistente(id_sessao)
+        return estado
+
+    def responder_simulacao(
+        self,
+        id_sessao: str,
+        resposta: str,
+    ) -> tuple[str, str | None, bool]:
+        estado = self._estado_simulacao(id_sessao)
+        atual = estado.get("pergunta_atual")
+        if not atual:
+            raise ValueError("A simulação não possui uma pergunta atual.")
+
+        avaliadas = estado.get("perguntas_avaliadas", [])
+        if len(avaliadas) >= estado["numero_perguntas"]:
+            raise ValueError("A simulação já foi concluída.")
+
+        vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
+        cv = Curriculo.model_validate(estado["curriculo"]) if estado.get("curriculo") else None
+        prompt_avaliacao = (
+            "Rubrica:\n"
+            + self.rubrica
+            + "\n\nPergunta atual:\n"
+            + atual["pergunta"]
+            + "\nCompetência:\n"
+            + atual["competencia"]
+            + "\nTipo:\n"
+            + atual["tipo"]
+            + "\nResposta do formando:\n"
+            + resposta
+        )
+        saida = self.avaliador.run(prompt_avaliacao)
+        rascunho = saida.content
+        if not isinstance(rascunho, RascunhoAvaliacao):
+            rascunho = RascunhoAvaliacao.model_validate_json(str(rascunho))
+
+        pergunta_avaliada = PerguntaAvaliada(
+            pergunta=atual["pergunta"],
+            tipo=atual["tipo"],
+            competencia=atual["competencia"],
+            resposta=resposta,
+            nota=rascunho.nota,
+            feedback=rascunho.feedback,
+        )
+        avaliadas.append(pergunta_avaliada.model_dump(mode="json"))
+
+        dificuldade = proxima_dificuldade(atual["dificuldade"], rascunho.nota)
+        concluida = len(avaliadas) >= estado["numero_perguntas"]
+        proxima_pergunta = None
+        if not concluida:
+            prompt = (
+                _contexto(vaga, cv)
+                + "\n\nResposta anterior do formando:\n"
+                + resposta
+                + "\nDificuldade da próxima pergunta: "
+                + dificuldade
+                + "\nFaça a próxima pergunta da simulação. Não repita a pergunta anterior."
+            )
+            saida = self.entrevistador.run(prompt, session_id=id_sessao)
+            atual = _pergunta_estruturada(saida.content, dificuldade)
+            atual["dificuldade"] = atual.get("dificuldade") or dificuldade
+            proxima_pergunta = atual["pergunta"]
+
+        estado.update({
+            "dificuldade": dificuldade,
+            "perguntas_avaliadas": avaliadas,
+            "pergunta_atual": None if concluida else atual,
+        })
+        self.entrevistador.update_session_state(estado, session_id=id_sessao)
+        resultado = f"Nota: {rascunho.nota}/10\nFeedback: {rascunho.feedback}"
+        return resultado, proxima_pergunta, concluida
+
+    def relatorio_simulacao(self, id_sessao: str) -> RelatorioEntrevista:
+        estado = self._estado_simulacao(id_sessao)
+        avaliadas = estado.get("perguntas_avaliadas", [])
+        perguntas = [
+            PerguntaAvaliada.model_validate(item)
+            for item in avaliadas
+        ]
+        notas = notas_por_competencia(perguntas)
+        vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
+        return RelatorioEntrevista(
+            cabecalho=novo_cabecalho(MODULO, vaga.cabecalho.id_formando),
+            id_vaga=vaga.vaga.id_vaga,
+            perguntas=perguntas,
+            notas_competencia=notas,
+            nota_geral=nota_geral(notas),
+        )
+
+    def historico_simulacao(self, id_sessao: str) -> list[dict]:
+        estado = self._estado_simulacao(id_sessao)
+        return [
+            PerguntaAvaliada.model_validate(item).model_dump(mode="json")
+            for item in estado.get("perguntas_avaliadas", [])
+        ]
+
+    def listar_sessoes_simulacao(self) -> list[dict]:
+        """Lista sessões persistidas do agente entrevistador para permitir retomada."""
+        sessoes = self.db.get_sessions(
+            component_id=ID_AGENTE_ENTREVISTADOR,
+            sort_by="created_at",
+            sort_order="desc",
+            limit=100,
+        )
+        if isinstance(sessoes, tuple):
+            sessoes = sessoes[0]
+        resultado = []
+        for sessao in sessoes:
+            if isinstance(sessao, dict):
+                resultado.append({
+                    "id_sessao": sessao.get("session_id"),
+                    "estado": sessao.get("session_state") or {},
+                })
+            else:
+                resultado.append({
+                    "id_sessao": getattr(sessao, "session_id", None),
+                    "estado": getattr(sessao, "session_state", None) or {},
+                })
+        return resultado
 
     # ------------------------------------------------------------------- plano
 

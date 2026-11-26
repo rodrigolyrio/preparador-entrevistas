@@ -76,15 +76,15 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 - [ ] **F5. Perguntas ao entrevistador e checklist do dia**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
   Responsável: 
-- [ ] **F6. Simulação da entrevista**  
+- [x] **F6. Simulação da entrevista**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
-- [ ] **F7. Avaliação por rubrica**  
+  Responsável: Vinicius
+- [x] **F7. Avaliação por rubrica**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
-- [ ] **F8. Memória e histórico das simulações**  
+  Responsável: Vinicius
+- [x] **F8. Memória e histórico das simulações**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
+  Responsável: Vinicius
 - [ ] **Conectar a interface gráfica do AgentOS**  
   Pronto quando: o painel os.agno.com ou a Agent UI mostra o agente e as sessões.  
   Responsável: 
