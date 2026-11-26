@@ -154,3 +154,31 @@ def test_relatorio_sem_respostas_da_erro_claro(fabrica, cv, vaga):
     id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=2)
     with pytest.raises(ValueError, match="Nenhuma pergunta"):
         servico.relatorio_simulacao(id_sessao)
+
+
+def test_prompt_do_entrevistador_nao_cresce_e_nao_repete_perguntas(fabrica, cv, vaga):
+    nota = json.dumps({"nota": 6, "feedback": "Mantenha X e melhore Y."})
+    servico, modelo = fabrica(
+        _pergunta(pergunta="Pergunta um sobre SQL?"), nota,
+        _pergunta(pergunta="Pergunta dois sobre Power BI?", competencia="Power BI"), nota,
+        _pergunta(pergunta="Pergunta tres sobre estatística?", competencia="Estatística"),
+    )
+    tamanhos, prompts = [], []
+    original = modelo.invoke
+
+    def espiao(*args, **kwargs):
+        mensagens = kwargs.get("messages") or args[0]
+        texto = "\n".join(str(getattr(m, "content", "")) for m in mensagens)
+        tamanhos.append(len(texto))
+        prompts.append(texto)
+        return original(*args, **kwargs)
+
+    modelo.invoke = espiao
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=3)
+    servico.responder_simulacao(id_sessao, "Resposta um sobre consultas.")
+    servico.responder_simulacao(id_sessao, "Resposta dois sobre painéis.")
+    entrevistador = [t for t, p in zip(tamanhos, prompts) if "Faça a próxima pergunta" in p or "Inicie uma simulação" in p]
+    assert max(entrevistador) < 1.6 * min(entrevistador)          # não cresce a cada rodada
+    ultimo = [p for p in prompts if "Faça a próxima pergunta" in p][-1]
+    assert "Pergunta um sobre SQL?" in ultimo and "Pergunta dois sobre Power BI?" in ultimo
+    assert "Mantenha X e melhore Y." not in ultimo                # feedback/nota não vão ao entrevistador

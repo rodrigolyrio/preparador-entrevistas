@@ -115,9 +115,10 @@ class Servico:
                 "Pergunte sobre uma competência relevante da vaga.",
                 "Responda com uma pergunta simples, sem títulos, listas ou explicações.",
             ] + REGRAS,
-            add_session_state_to_context=True,
-            add_history_to_context=True,
-            num_history_runs=20,
+            # Sem histórico nem estado no contexto: o prompt de cada rodada é montado por nós, compacto,
+            # para não crescer a cada pergunta (o plano gratuito da Groq limita cada pedido a 8 mil tokens).
+            add_session_state_to_context=False,
+            add_history_to_context=False,
             output_schema=RascunhoPergunta,
             **comum,
         )
@@ -268,13 +269,16 @@ class Servico:
         concluida = len(avaliadas) >= estado["numero_perguntas"]
         proxima_pergunta = None
         if not concluida:
+            ja_feitas = "\n".join(f"- {a['pergunta']}" for a in avaliadas)
             prompt = (
                 _contexto(vaga, cv)
+                + "\n\nPerguntas já feitas (não repita nem reformule):\n"
+                + ja_feitas
                 + "\n\nResposta anterior do formando:\n"
                 + resposta
                 + "\nDificuldade da próxima pergunta: "
                 + dificuldade
-                + "\nFaça a próxima pergunta da simulação. Não repita a pergunta anterior."
+                + "\nFaça a próxima pergunta da simulação, sobre uma competência ainda não explorada."
             )
             saida = self.entrevistador.run(prompt, session_id=_id_sim(id_sessao))
             atual = _pergunta_estruturada(saida.content, dificuldade)
