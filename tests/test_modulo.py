@@ -182,3 +182,49 @@ def test_prompt_do_entrevistador_nao_cresce_e_nao_repete_perguntas(fabrica, cv, 
     ultimo = [p for p in prompts if "Faça a próxima pergunta" in p][-1]
     assert "Pergunta um sobre SQL?" in ultimo and "Pergunta dois sobre Power BI?" in ultimo
     assert "Mantenha X e melhore Y." not in ultimo                # feedback/nota não vão ao entrevistador
+
+
+SINTESE = json.dumps({
+    "pontos_fortes": ["Domínio de SQL"],
+    "pontos_melhorar": ["Detalhar a modelagem no Power BI"],
+    "recomendacoes": ["Revisar medidas DAX antes da entrevista"],
+    "comentarios": [{"competencia": "SQL", "comentario": "Boa base em consultas."}],
+}, ensure_ascii=False)
+
+
+def _simulacao_de_uma_pergunta(fabrica, cv, vaga, *extras):
+    nota = json.dumps({"nota": 8, "feedback": "Mantenha a clareza e inclua um resultado."})
+    servico, modelo = fabrica(_pergunta(), nota, *extras)
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=1)
+    servico.responder_simulacao(id_sessao, "Uso GROUP BY na monitoria de Banco de Dados.")
+    return servico, modelo, id_sessao
+
+
+def test_relatorio_traz_sintese_e_comentarios(fabrica, cv, vaga):
+    servico, _, id_sessao = _simulacao_de_uma_pergunta(fabrica, cv, vaga, SINTESE)
+    relatorio = servico.relatorio_simulacao(id_sessao)
+    assert relatorio.pontos_fortes == ["Domínio de SQL"]
+    assert relatorio.recomendacoes == ["Revisar medidas DAX antes da entrevista"]
+    assert relatorio.notas_competencia[0].comentario == "Boa base em consultas."
+    assert relatorio.nota_geral == 8.0          # as notas continuam vindo do código
+
+
+def test_sintese_e_guardada_e_falha_nao_derruba_o_relatorio(fabrica, cv, vaga):
+    servico, modelo, id_sessao = _simulacao_de_uma_pergunta(fabrica, cv, vaga, SINTESE)
+    servico.relatorio_simulacao(id_sessao)
+    chamadas = modelo.chamadas
+    servico.relatorio_simulacao(id_sessao)
+    assert modelo.chamadas == chamadas          # segunda consulta não chama a IA de novo
+
+    servico2, _, id2 = _simulacao_de_uma_pergunta(fabrica, cv, vaga, "texto que não é JSON")
+    relatorio = servico2.relatorio_simulacao(id2)
+    assert relatorio.pontos_fortes == [] and relatorio.nota_geral == 8.0
+
+
+def test_plano_e_guardado_entre_consultas(fabrica, cv, vaga):
+    servico, modelo = fabrica("Olá! Estas são as perguntas.", rascunho_plano())
+    id_sessao, _ = servico.iniciar(vaga, cv)
+    primeiro = servico.plano(id_sessao)
+    chamadas = modelo.chamadas
+    assert servico.plano(id_sessao) is primeiro
+    assert modelo.chamadas == chamadas
