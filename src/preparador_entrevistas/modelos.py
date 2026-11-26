@@ -1,8 +1,9 @@
 """Modelos próprios do módulo (os documentos do contrato vêm de carreira_contratos)."""
 
+import unicodedata
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from carreira_contratos import Curriculo, PerguntaPreparo, VagaAlvo
 
@@ -35,13 +36,44 @@ class RascunhoAvaliacao(BaseModel):
     feedback: str
 
 
+def _simples(texto: str) -> str:
+    """Minúsculas e sem acentos, para comparar textos livres devolvidos pelo modelo."""
+    base = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode()
+    return base.strip().lower().replace(" ", "_")
+
+
+_TIPOS = {
+    "tecnica": "tecnica", "tecnico": "tecnica",
+    "comportamental": "comportamental",
+    "situacional": "situacional",
+    "sobre_empresa": "sobre_empresa", "empresa": "sobre_empresa", "sobre_a_empresa": "sobre_empresa",
+    "sobre_a_vaga": "sobre_empresa", "vaga": "sobre_empresa", "empresa_vaga": "sobre_empresa",
+}
+_NIVEIS = {"facil": "facil", "media": "media", "medio": "media", "dificil": "dificil"}
+
+
 class RascunhoPergunta(BaseModel):
     """Pergunta estruturada produzida pelo agente entrevistador."""
 
     pergunta: str
     tipo: str = "tecnica"
     competencia: str = "Competência da vaga"
-    dificuldade: str = "media"
+    dificuldade: Optional[str] = None
+
+    @field_validator("tipo", mode="before")
+    @classmethod
+    def _tipo(cls, v):
+        return _TIPOS.get(_simples(v), "tecnica")
+
+    @field_validator("dificuldade", mode="before")
+    @classmethod
+    def _dificuldade(cls, v):
+        return _NIVEIS.get(_simples(v)) if v else None
+
+    @field_validator("competencia", mode="before")
+    @classmethod
+    def _competencia(cls, v):
+        return " ".join(str(v).split()) or "Competência da vaga"
 
 
 class IniciarSimulacao(BaseModel):

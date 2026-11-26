@@ -63,6 +63,8 @@ def criar_app(servico: Servico) -> FastAPI:
             return servico.relatorio_simulacao(id_sessao)
         except SessaoInexistente as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @app.get("/contrato/simulacao/sessoes")
     def sessoes_simulacao():

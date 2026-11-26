@@ -122,3 +122,35 @@ def test_simulacao_curta_avaliada(fabrica, cv, vaga):
     assert len(relatorio.perguntas) == 2
     assert relatorio.nota_geral == 8.0
     assert len(servico.historico_simulacao(id_sessao)) == 2
+
+
+def _pergunta(**campos):
+    base = {"pergunta": "Como você usa SQL?", "tipo": "tecnica", "competencia": "SQL"}
+    return json.dumps({**base, **campos}, ensure_ascii=False)
+
+
+def test_dificuldade_decidida_pelo_codigo(fabrica, cv, vaga):
+    nota = json.dumps({"nota": 9, "feedback": "Mantenha a clareza."})
+    servico, _ = fabrica(_pergunta(), nota, _pergunta(dificuldade="media"), nota)
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=3)
+    servico.responder_simulacao(id_sessao, "Na monitoria ajudei colegas com SQL.")
+    estado = servico.entrevistador.get_session_state(session_id=id_sessao)
+    assert estado["dificuldade"] == "dificil"
+    assert estado["pergunta_atual"]["dificuldade"] == "dificil"
+
+
+def test_texto_livre_do_modelo_e_normalizado(fabrica, cv, vaga):
+    nota = json.dumps({"nota": 7, "feedback": "Mantenha X e melhore Y."})
+    servico, _ = fabrica(_pergunta(tipo="Técnica", dificuldade="Média"), nota, _pergunta(competencia=" sql "), nota)
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=2)
+    servico.responder_simulacao(id_sessao, "Resposta um sobre consultas.")
+    servico.responder_simulacao(id_sessao, "Resposta dois sobre consultas.")
+    relatorio = servico.relatorio_simulacao(id_sessao)
+    assert [n.competencia for n in relatorio.notas_competencia] == ["SQL"]
+
+
+def test_relatorio_sem_respostas_da_erro_claro(fabrica, cv, vaga):
+    servico, _ = fabrica(_pergunta())
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=2)
+    with pytest.raises(ValueError, match="Nenhuma pergunta"):
+        servico.relatorio_simulacao(id_sessao)

@@ -20,7 +20,7 @@ from carreira_contratos import (
 )
 
 from .fidelidade import verificar_plano
-from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano
+from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano, _simples
 from .notas import nota_geral, notas_por_competencia, proxima_dificuldade
 
 MODULO = "preparador_entrevistas"
@@ -117,7 +117,9 @@ class Servico:
             **comum,
         )
         rubrica = (Path(__file__).resolve().parents[2] / "base_conhecimento" / "rubrica_entrevista.md")
-        texto_rubrica = rubrica.read_text(encoding="utf-8") if rubrica.exists() else ""
+        if not rubrica.exists():
+            raise FileNotFoundError(f"Rubrica não encontrada: {rubrica}")
+        texto_rubrica = rubrica.read_text(encoding="utf-8")
         self.rubrica = texto_rubrica
         self.avaliador = Agent(
             id=ID_AGENTE_AVALIADOR,
@@ -190,7 +192,7 @@ class Servico:
             session_state=estado,
         )
         atual = _pergunta_estruturada(saida.content, "media")
-        atual["dificuldade"] = atual.get("dificuldade") or "media"
+        atual["dificuldade"] = "media"  # a dificuldade é decidida pelo código, não pelo modelo
         pergunta = atual["pergunta"]
         estado["pergunta_atual"] = atual
         self.entrevistador.update_session_state(estado, session_id=id_sessao)
@@ -237,10 +239,12 @@ class Servico:
         if not isinstance(rascunho, RascunhoAvaliacao):
             rascunho = RascunhoAvaliacao.model_validate_json(str(rascunho))
 
+        usadas = {_simples(a["competencia"]): a["competencia"] for a in avaliadas}
+        competencia = usadas.get(_simples(atual["competencia"]), atual["competencia"])
         pergunta_avaliada = PerguntaAvaliada(
             pergunta=atual["pergunta"],
             tipo=atual["tipo"],
-            competencia=atual["competencia"],
+            competencia=competencia,
             resposta=resposta,
             nota=rascunho.nota,
             feedback=rascunho.feedback,
@@ -261,7 +265,7 @@ class Servico:
             )
             saida = self.entrevistador.run(prompt, session_id=id_sessao)
             atual = _pergunta_estruturada(saida.content, dificuldade)
-            atual["dificuldade"] = atual.get("dificuldade") or dificuldade
+            atual["dificuldade"] = dificuldade  # decidida pelo código
             proxima_pergunta = atual["pergunta"]
 
         estado.update({
@@ -280,6 +284,8 @@ class Servico:
             PerguntaAvaliada.model_validate(item)
             for item in avaliadas
         ]
+        if not perguntas:
+            raise ValueError("Nenhuma pergunta foi respondida ainda; não há relatório.")
         notas = notas_por_competencia(perguntas)
         vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
         return RelatorioEntrevista(
