@@ -4,19 +4,19 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 
 ## Fase 1 — Preparar o terreno — meta sugerida: 20/11/2026
 
-- [ ] **Ler o enunciado geral**  
+- [x] **Ler o enunciado geral**  
   Pronto quando: o grupo sabe as datas de 27/11 e de 11/12 e o que vai em cada entrega.  
-  Responsável: 
-- [ ] **Ler o caderno do módulo 5 e a ficha de contrato**  
+  Responsável: Rodrigo
+- [x] **Ler o caderno do módulo 5 e a ficha de contrato**  
   Pronto quando: o grupo sabe quais documentos o módulo recebe e produz.  
-  Responsável: 
-- [ ] **Dividir as tarefas entre os membros**  
+  Responsável: Rodrigo
+- [x] **Dividir as tarefas entre os membros**  
   Pronto quando: cada item deste checklist tem um responsável.  
-  Responsável: 
-- [ ] **Instalar o pacote de contratos do kit**  
+  Responsável: Rodrigo
+- [x] **Instalar o pacote de contratos do kit**  
   Pronto quando: o comando lista os 11 documentos.  
   Comando: `pip install -e caminho/do/kit/contratos && carreira-validar --listar`  
-  Responsável: 
+  Responsável: Rodrigo
 - [ ] **Rodar o verificador com os exemplos do kit, a partir da pasta do kit**  
   Pronto quando: o resultado é "Aprovado".  
   Comando: `carreira-verificar preparador_entrevistas --entrada exemplos/f01/vaga_alvo.json exemplos/f01/curriculo.json --saida exemplos/f01/plano_preparacao_entrevista.json exemplos/f01/relatorio_entrevista.json`  
@@ -30,28 +30,28 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 - [ ] **Criar o repositório privado no GitHub e dar acesso ao professor**  
   Pronto quando: o professor aparece como colaborador do repositório.  
   Responsável: 
-- [ ] **Montar a estrutura do repositório a partir do módulo de exemplo**  
+- [x] **Montar a estrutura do repositório a partir do módulo de exemplo**  
   Pronto quando: o repositório tem README.md, arquivo de dependências com o Agno fixado, .env.exemplo, .gitignore com .env e este CHECKLIST.md.  
-  Responsável: 
-- [ ] **Fazer o agente principal responder**  
+  Responsável: Rodrigo
+- [x] **Fazer o agente principal responder**  
   Pronto quando: o agente coach lista perguntas prováveis para a vaga da f01.  
-  Responsável: 
+  Responsável: Rodrigo
 
 ## Fase 2 — Contrato e apresentação parcial — apresentação parcial: 27/11/2026
 
-- [ ] **Implementar o núcleo mínimo do módulo**  
+- [x] **Implementar o núcleo mínimo do módulo**  
   Pronto quando: o preparador gera as perguntas prováveis da vaga e faz uma simulação curta com avaliação.  
-  Responsável: 
-- [ ] **Implementar as rotas do contrato**  
+  Responsável: Rodrigo e Vinicius
+- [x] **Implementar as rotas do contrato**  
   Pronto quando: as rotas `POST /contrato/iniciar` e `GET /contrato/resultado/{id_sessao}` funcionam na documentação em /docs.  
-  Responsável: 
-- [ ] **Implementar a linha de comando**  
+  Responsável: Rodrigo e Vinicius
+- [x] **Implementar a linha de comando**  
   Pronto quando: os comandos `conversar` e `servir` funcionam.  
-  Responsável: 
-- [ ] **Gerar as saídas do formando f01 e gravá-las em saidas/f01/**  
+  Responsável: Rodrigo e Vinicius
+- [x] **Gerar as saídas do formando f01 e gravá-las em saidas/f01/**  
   Pronto quando: o verificador mostra "Aprovado" para os arquivos de saidas/f01/.  
   Comando: `carreira-verificar preparador_entrevistas --entrada caminho/do/kit/exemplos/f01/vaga_alvo.json caminho/do/kit/exemplos/f01/curriculo.json --saida saidas/f01/plano_preparacao_entrevista.json saidas/f01/relatorio_entrevista.json`  
-  Responsável: 
+  Responsável: Rodrigo
 - [ ] **Preparar a demonstração parcial**  
   Pronto quando: o módulo roda do início ao fim na frente de outra pessoa, sem ajustes de última hora.  
   Responsável: 
