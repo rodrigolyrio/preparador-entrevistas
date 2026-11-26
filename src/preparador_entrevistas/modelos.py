@@ -26,3 +26,29 @@ class Entrada(BaseModel):
 class SessaoIniciada(BaseModel):
     id_sessao: str
     mensagem: str
+
+
+class RascunhoAvaliacao(BaseModel):
+    """Avaliação estruturada de uma única resposta da simulação."""
+
+    nota: int = Field(ge=0, le=10)
+    feedback: str
+
+
+class RascunhoPergunta(BaseModel):
+    """Pergunta estruturada produzida pelo agente entrevistador."""
+
+    pergunta: str
+    tipo: str = "tecnica"
+    competencia: str = "Competência da vaga"
+    dificuldade: str = "media"
+
+
+class IniciarSimulacao(BaseModel):
+    vaga_alvo: VagaAlvo
+    curriculo: Optional[Curriculo] = None
+    numero_perguntas: int = Field(default=5, ge=1, le=20)
+
+
+class RespostaSimulacao(BaseModel):
+    resposta: str

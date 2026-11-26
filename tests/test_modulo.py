@@ -91,3 +91,34 @@ def test_config_exige_modelo(monkeypatch, tmp_path, vaga, capsys):
     salvar(vaga, tmp_path / "vaga.json")
     assert cli.main(["conversar", "--entrada", "vaga.json", "--saida", "p.json"]) == 2
     assert "MODELO_LLM" in capsys.readouterr().err
+
+
+def test_simulacao_curta_avaliada(fabrica, cv, vaga):
+    avaliacao = json.dumps({"nota": 8, "feedback": "Mantenha a explicação clara e inclua um resultado."})
+    servico, modelo = fabrica(
+        "Como você usa SQL para analisar entregas?",
+        avaliacao,
+        "Explique uma situação em que você precisou identificar um problema.",
+        avaliacao,
+    )
+    id_sessao, primeira = servico.iniciar_simulacao(vaga, cv, numero_perguntas=2)
+    assert "SQL" in primeira
+
+    resultado, segunda, concluida = servico.responder_simulacao(
+        id_sessao,
+        "Na monitoria, ajudei colegas a escrever consultas SQL.",
+    )
+    assert "Nota: 8/10" in resultado
+    assert segunda and not concluida
+
+    resultado, segunda, concluida = servico.responder_simulacao(
+        id_sessao,
+        "Ajudei colegas a identificar quais consultas estavam incorretas.",
+    )
+    assert "Nota: 8/10" in resultado
+    assert segunda is None and concluida
+
+    relatorio = servico.relatorio_simulacao(id_sessao)
+    assert len(relatorio.perguntas) == 2
+    assert relatorio.nota_geral == 8.0
+    assert len(servico.historico_simulacao(id_sessao)) == 2
