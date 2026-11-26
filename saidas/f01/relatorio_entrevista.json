@@ -1,0 +1,93 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "preparador_entrevistas",
+    "gerado_em": "2026-11-26T20:20:11.569899-03:00",
+    "id_formando": "f01"
+  },
+  "id_vaga": "vf01",
+  "perguntas": [
+    {
+      "pergunta": "Como você construiria uma consulta SQL para obter o total de entregas por região nos últimos 30 dias, usando as tabelas de entregas e regiões?",
+      "tipo": "tecnica",
+      "competencia": "SQL",
+      "resposta": "Eu faria um JOIN entre entregas e regioes, filtraria os últimos 30 dias pela data de entrega e usaria COUNT(*) com GROUP BY no nome da região. Na monitoria de Banco de Dados eu ajudei colegas com consultas desse tipo.",
+      "nota": 7,
+      "feedback": "Mantenha a ideia de usar JOIN, filtro de 30 dias e GROUP BY; porém inclua a consulta SQL completa, detalhe as colunas usadas, a expressão para filtrar datas (por exemplo, WHERE entrega.data >= CURRENT_DATE - INTERVAL '30 DAY'), e considere casos como regiões sem entregas ou otimizações. Isso tornaria a resposta mais completa e demonstraria domínio técnico."
+    },
+    {
+      "pergunta": "Como você estruturaria um painel no Power BI para acompanhar indicadores de entregas, indicando as fontes de dados que utilizaria e as visualizações principais que incluiria?",
+      "tipo": "tecnica",
+      "competencia": "Power BI",
+      "resposta": "Eu usaria como fontes as tabelas de entregas e de regiões do banco, relacionadas por região, e criaria medidas em DAX para o tempo médio e a taxa no prazo. Faria cartões com os indicadores, um gráfico de linha por dia e barras por região, com filtro por período.",
+      "nota": 8,
+      "feedback": "Mantenha a clareza ao identificar as fontes de dados (tabelas de entregas e regiões) e ao indicar as medidas em DAX e visualizações principais. Para melhorar, aprofunde a explicação justificando a escolha de cada visual, inclua exemplos de métricas adicionais, mencione possíveis limitações, filtros avançados ou funcionalidades como drill‑through e atualização de dados."
+    },
+    {
+      "pergunta": "Como você projetaria um pipeline de ETL em Apache Airflow para atualizar diariamente os dados de entregas e alimentar os dashboards, incluindo tratamento de dependências, agendamento, gerenciamento de falhas e versionamento com Git?",
+      "tipo": "tecnica",
+      "competencia": "Apache Airflow",
+      "resposta": "Eu ainda não trabalhei com Airflow em produção, mas pelo que estudei eu criaria uma DAG diária com tarefas de extração, transformação e carga, ligadas por dependências, com novas tentativas automáticas em caso de falha e alertas. O código da DAG ficaria no Git, com revisão por pull request.",
+      "nota": 5,
+      "feedback": "Mantenha a ideia geral de criar uma DAG diária com tarefas de extração, transformação e carga, incluindo dependências, retries e versionamento no Git. Para melhorar, detalhe o agendamento (ex.: schedule_interval/Cron), escolha de operadores específicos, uso de sensores ou XComs, estratégias de gerenciamento de falhas (alertas, retries, dead‑letter), idempotência, monitoramento e práticas de versionamento/CI. Incluir exemplos práticos ou limitações mostraria maior domínio."
+    },
+    {
+      "pergunta": "Considerando um conjunto de dados de entregas com as variáveis tempo de entrega, distância percorrida e tipo de transporte, como você utilizaria medidas estatísticas descritivas para identificar padrões e possíveis problemas operacionais?",
+      "tipo": "tecnica",
+      "competencia": "Estatística descritiva",
+      "resposta": "Eu calcularia a média, a mediana e o desvio padrão do tempo de entrega por tipo de transporte, e olharia a relação entre distância e tempo. Entregas muito acima da mediana, os outliers, apontariam problemas operacionais, e eu usaria um boxplot por transporte para visualizar.",
+      "nota": 7,
+      "feedback": "Mantenha a ideia de usar média, mediana, desvio padrão e visualizações como boxplot para detectar outliers por tipo de transporte. Para melhorar, inclua mais medidas (percentis, IQR, coeficiente de variação), analise a correlação entre distância e tempo, discuta limitações dos indicadores e apresente outras abordagens (por exemplo, segmentação por faixas de distância ou análise de variância) para aprofundar a identificação de padrões e problemas operacionais."
+    },
+    {
+      "pergunta": "Descreva detalhadamente como você implementaria um script Python para automatizar a limpeza e transformação de um conjunto de dados de entregas, abordando tratamento de valores ausentes, padronização de tipos de dados, remoção de duplicidades e criação de tabelas normalizadas para alimentar os dashboards. Quais bibliotecas utilizaria, como organizaria o código (por exemplo, funções, classes, pipelines) e quais práticas adotaria para garantir a qualidade, testabilidade e reproducibilidade desse processo?",
+      "tipo": "tecnica",
+      "competencia": "Python para tratamento de dados",
+      "resposta": "Eu usaria pandas para tratar os valores ausentes com fillna ou dropna, converter os tipos com astype e remover duplicidades com drop_duplicates. Organizaria o código em funções pequenas, uma para cada etapa, com testes usando pytest e as dependências fixadas em um requirements.txt para a execução ser reproduzível.",
+      "nota": 5,
+      "feedback": "Mantenha a menção ao uso do pandas para tratamento de valores ausentes, conversão de tipos e remoção de duplicidades, bem como a ideia de organizar o código em funções pequenas, usar pytest para testes e requirements.txt para reproducibilidade. Melhore detalhando a criação de tabelas normalizadas, possíveis pipelines (por exemplo, usando sklearn.pipeline ou airflow), outras bibliotecas úteis (como numpy, sqlalchemy ou dbt), exemplos de código, estratégias de logging, controle de versão e CI/CD, além de explicar o raciocínio por trás das escolhas e como garantir a qualidade e testabilidade do processo."
+    }
+  ],
+  "notas_competencia": [
+    {
+      "competencia": "SQL",
+      "nota": 7.0,
+      "comentario": "Demonstrou boa estrutura de consulta com JOIN, filtro de 30 dias e GROUP BY."
+    },
+    {
+      "competencia": "Power BI",
+      "nota": 8.0,
+      "comentario": "Apresentou clareza na definição de fontes, medidas DAX e visualizações principais."
+    },
+    {
+      "competencia": "Apache Airflow",
+      "nota": 5.0,
+      "comentario": "Precisou ampliar detalhes sobre agendamento, operadores específicos e estratégias de falha."
+    },
+    {
+      "competencia": "Estatística descritiva",
+      "nota": 7.0,
+      "comentario": "Usou corretamente média, mediana, desvio‑padrão e visualizações como boxplot."
+    },
+    {
+      "competencia": "Python para tratamento de dados",
+      "nota": 5.0,
+      "comentario": "Mencionou pandas e boas práticas, mas faltaram exemplos de pipelines e controle de versão."
+    }
+  ],
+  "nota_geral": 6.4,
+  "pontos_fortes": [
+    "Bom domínio de consultas SQL com uso de JOIN, filtro de período e agregações",
+    "Clareza na construção de relatórios no Power BI, escolha de medidas DAX e visualizações"
+  ],
+  "pontos_melhorar": [
+    "Detalhar a implementação completa de DAGs no Apache Airflow, incluindo schedule, operadores e monitoramento",
+    "Aprofundar o uso de Python/pandas, apresentando pipelines, bibliotecas auxiliares e boas práticas de versionamento e testes"
+  ],
+  "recomendacoes": [
+    "Praticar a escrita de queries SQL completas, incluindo tratamento de exceções e otimizações",
+    "Criar exemplos de DAGs no Airflow com sensores, XComs e alertas, testando localmente",
+    "Desenvolver mini‑projetos em Python usando pandas, numpy, sqlalchemy e incluir testes unitários com pytest",
+    "Aprofundar conhecimentos avançados de Power BI, explorando drill‑through, filtros avançados e performance"
+  ]
+}
