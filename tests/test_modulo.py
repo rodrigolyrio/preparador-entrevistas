@@ -134,7 +134,7 @@ def test_dificuldade_decidida_pelo_codigo(fabrica, cv, vaga):
     servico, _ = fabrica(_pergunta(), nota, _pergunta(dificuldade="media"), nota)
     id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=3)
     servico.responder_simulacao(id_sessao, "Na monitoria ajudei colegas com SQL.")
-    estado = servico.entrevistador.get_session_state(session_id=id_sessao)
+    estado = servico.entrevistador.get_session_state(session_id=f"{id_sessao}:simulacao")
     assert estado["dificuldade"] == "dificil"
     assert estado["pergunta_atual"]["dificuldade"] == "dificil"
 

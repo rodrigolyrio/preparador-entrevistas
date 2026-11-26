@@ -3,7 +3,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import ValidationError
 
-from .modelos import Entrada, IniciarSimulacao, RespostaSimulacao, SessaoIniciada
+from .modelos import Entrada, IniciarSimulacao, IniciarSimulacaoDaSessao, RespostaSimulacao, SessaoIniciada
 from .servico import ErroFidelidade, Servico, SessaoInexistente
 
 
@@ -16,13 +16,23 @@ def criar_app(servico: Servico) -> FastAPI:
         return SessaoIniciada(id_sessao=id_sessao, mensagem=mensagem)
 
     @app.get("/contrato/resultado/{id_sessao}")
-    def resultado_preparacao(id_sessao: str):
+    def resultado(id_sessao: str):
+        """Devolve as saídas da sessão: plano de preparação e, se houve simulação, o relatório da entrevista."""
         try:
-            return servico.plano(id_sessao)
+            return servico.resultado(id_sessao)
         except SessaoInexistente as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
-        except ErroFidelidade as exc:
+        except (ErroFidelidade, ValueError) as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.post("/contrato/simulacao/{id_sessao}/iniciar", response_model=SessaoIniciada)
+    def iniciar_simulacao_da_sessao(id_sessao: str, entrada: IniciarSimulacaoDaSessao) -> SessaoIniciada:
+        """Começa a simulação na mesma sessão do preparo (mesmo id_sessao)."""
+        try:
+            _, pergunta = servico.iniciar_simulacao_da_sessao(id_sessao, entrada.numero_perguntas)
+        except SessaoInexistente as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return SessaoIniciada(id_sessao=id_sessao, mensagem=pergunta)
 
     @app.post("/contrato/simulacao/iniciar", response_model=SessaoIniciada)
     def iniciar_simulacao(entrada: IniciarSimulacao) -> SessaoIniciada:

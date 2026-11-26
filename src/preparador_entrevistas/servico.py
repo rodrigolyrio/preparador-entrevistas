@@ -55,6 +55,11 @@ def _contexto(vaga: VagaAlvo, cv: Optional[Curriculo]) -> str:
     return "\n".join(partes)
 
 
+def _id_sim(id_sessao: str) -> str:
+    """Id interno da sessão da simulação: o formando usa um id só, e cada agente guarda a sua parte."""
+    return f"{id_sessao}:simulacao"
+
+
 def _pergunta_estruturada(conteudo: object, dificuldade: str) -> dict:
     if isinstance(conteudo, RascunhoPergunta):
         dado = conteudo
@@ -168,11 +173,12 @@ class Servico:
         vaga: VagaAlvo,
         cv: Optional[Curriculo] = None,
         numero_perguntas: int = 5,
+        id_sessao: Optional[str] = None,
     ) -> tuple[str, str]:
         if numero_perguntas < 1 or numero_perguntas > 20:
             raise ValueError("numero_perguntas deve estar entre 1 e 20")
 
-        id_sessao = str(uuid.uuid4())
+        id_sessao = id_sessao or str(uuid.uuid4())
         estado = {
             "vaga_alvo": vaga.model_dump(mode="json"),
             "curriculo": cv.model_dump(mode="json") if cv else None,
@@ -188,20 +194,27 @@ class Servico:
         )
         saida = self.entrevistador.run(
             prompt,
-            session_id=id_sessao,
+            session_id=_id_sim(id_sessao),
             session_state=estado,
         )
         atual = _pergunta_estruturada(saida.content, "media")
         atual["dificuldade"] = "media"  # a dificuldade é decidida pelo código, não pelo modelo
         pergunta = atual["pergunta"]
         estado["pergunta_atual"] = atual
-        self.entrevistador.update_session_state(estado, session_id=id_sessao)
+        self.entrevistador.update_session_state(estado, session_id=_id_sim(id_sessao))
         return id_sessao, pergunta
 
+    def iniciar_simulacao_da_sessao(self, id_sessao: str, numero_perguntas: int = 5) -> tuple[str, str]:
+        """Inicia a simulação na mesma sessão do preparo, reaproveitando a vaga e o currículo dela."""
+        estado = self._estado(id_sessao)
+        vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
+        cv = Curriculo.model_validate(estado["curriculo"]) if estado.get("curriculo") else None
+        return self.iniciar_simulacao(vaga, cv, numero_perguntas, id_sessao=id_sessao)
+
     def _estado_simulacao(self, id_sessao: str) -> dict:
-        if self.entrevistador.get_session(session_id=id_sessao) is None:
+        if self.entrevistador.get_session(session_id=_id_sim(id_sessao)) is None:
             raise SessaoInexistente(id_sessao)
-        estado = self.entrevistador.get_session_state(session_id=id_sessao) or {}
+        estado = self.entrevistador.get_session_state(session_id=_id_sim(id_sessao)) or {}
         if "vaga_alvo" not in estado:
             raise SessaoInexistente(id_sessao)
         return estado
@@ -263,7 +276,7 @@ class Servico:
                 + dificuldade
                 + "\nFaça a próxima pergunta da simulação. Não repita a pergunta anterior."
             )
-            saida = self.entrevistador.run(prompt, session_id=id_sessao)
+            saida = self.entrevistador.run(prompt, session_id=_id_sim(id_sessao))
             atual = _pergunta_estruturada(saida.content, dificuldade)
             atual["dificuldade"] = dificuldade  # decidida pelo código
             proxima_pergunta = atual["pergunta"]
@@ -273,7 +286,7 @@ class Servico:
             "perguntas_avaliadas": avaliadas,
             "pergunta_atual": None if concluida else atual,
         })
-        self.entrevistador.update_session_state(estado, session_id=id_sessao)
+        self.entrevistador.update_session_state(estado, session_id=_id_sim(id_sessao))
         resultado = f"Nota: {rascunho.nota}/10\nFeedback: {rascunho.feedback}"
         return resultado, proxima_pergunta, concluida
 
@@ -317,15 +330,36 @@ class Servico:
         for sessao in sessoes:
             if isinstance(sessao, dict):
                 resultado.append({
-                    "id_sessao": sessao.get("session_id"),
+                    "id_sessao": (sessao.get("session_id") or "").removesuffix(":simulacao"),
                     "estado": sessao.get("session_state") or {},
                 })
             else:
                 resultado.append({
-                    "id_sessao": getattr(sessao, "session_id", None),
+                    "id_sessao": (getattr(sessao, "session_id", None) or "").removesuffix(":simulacao"),
                     "estado": getattr(sessao, "session_state", None) or {},
                 })
         return resultado
+
+    # --------------------------------------------------------------- resultado
+
+    def resultado(self, id_sessao: str) -> dict:
+        """Saídas do contrato da sessão: o plano (se houve preparo) e o relatório (se houve simulação respondida)."""
+        saidas: dict = {}
+        try:
+            self._estado(id_sessao)
+            saidas["plano_preparacao_entrevista"] = self.plano(id_sessao)
+        except SessaoInexistente:
+            pass
+        try:
+            saidas["relatorio_entrevista"] = self.relatorio_simulacao(id_sessao)
+        except SessaoInexistente:
+            pass
+        except ValueError:
+            if not saidas:
+                raise
+        if not saidas:
+            raise SessaoInexistente(id_sessao)
+        return saidas
 
     # ------------------------------------------------------------------- plano
 
