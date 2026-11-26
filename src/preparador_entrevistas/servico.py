@@ -20,13 +20,14 @@ from carreira_contratos import (
 )
 
 from .fidelidade import verificar_plano
-from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano, _simples
+from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano, RascunhoSintese, _simples
 from .notas import nota_geral, notas_por_competencia, proxima_dificuldade
 
 MODULO = "preparador_entrevistas"
 ID_AGENTE_COACH = "preparador-coach"
 ID_AGENTE_ENTREVISTADOR = "preparador-entrevistador"
 ID_AGENTE_AVALIADOR = "preparador-avaliador"
+ID_AGENTE_SINTETIZADOR = "preparador-sintetizador"
 
 REGRAS = [
     "Escreva em português do Brasil, com tom respeitoso e encorajador.",
@@ -77,6 +78,8 @@ class Servico:
         comum = dict(model=modelo, telemetry=telemetria, retries=3, delay_between_retries=5, exponential_backoff=True)
         self.tentativas_fidelidade = tentativas_fidelidade
         self.db = db
+        self._planos: dict = {}      # id_sessao -> (nº de mensagens, plano): evita refazer o plano a cada consulta
+        self._sinteses: dict = {}    # id_sessao -> (nº de respostas, síntese)
         self.coach = Agent(
             id=ID_AGENTE_COACH, name="Coach de entrevistas", db=db,
             description="Prepara o formando para a entrevista de uma vaga específica.",
@@ -141,6 +144,22 @@ class Servico:
                 "Escreva feedback breve indicando explicitamente o que manter e o que melhorar.",
             ],
             output_schema=RascunhoAvaliacao,
+            **comum,
+        )
+        self.sintetizador = Agent(
+            id=ID_AGENTE_SINTETIZADOR,
+            name="Sintetizador do relatório",
+            description="Resume pontos fortes, pontos a melhorar e recomendações a partir das avaliações já feitas.",
+            instructions=[
+                "Você recebe as perguntas, as notas e os feedbacks de uma simulação de entrevista, já calculados.",
+                "Use somente esse material; não invente fatos, experiências nem números e não altere nenhuma nota.",
+                "Fale apenas de competências da vaga; não considere idade, gênero, origem, aparência ou atributos pessoais.",
+                "Escreva em português do Brasil, com frases curtas e tom respeitoso.",
+                "pontos_fortes e pontos_melhorar: de 2 a 4 itens curtos cada.",
+                "recomendacoes: de 2 a 4 ações práticas de estudo ou treino antes da entrevista.",
+                "comentarios: um comentário de uma frase para cada competência listada, usando exatamente o nome dela.",
+            ],
+            output_schema=RascunhoSintese,
             **comum,
         )
 
@@ -305,13 +324,39 @@ class Servico:
             raise ValueError("Nenhuma pergunta foi respondida ainda; não há relatório.")
         notas = notas_por_competencia(perguntas)
         vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
+        sintese = self._sintese(id_sessao, perguntas, notas)
+        comentarios = {c.competencia: c.comentario for c in sintese.comentarios}
+        for n in notas:
+            n.comentario = comentarios.get(n.competencia, "")
         return RelatorioEntrevista(
             cabecalho=novo_cabecalho(MODULO, vaga.cabecalho.id_formando),
             id_vaga=vaga.vaga.id_vaga,
             perguntas=perguntas,
             notas_competencia=notas,
             nota_geral=nota_geral(notas),
+            pontos_fortes=sintese.pontos_fortes,
+            pontos_melhorar=sintese.pontos_melhorar,
+            recomendacoes=sintese.recomendacoes,
         )
+
+    def _sintese(self, id_sessao: str, perguntas: list, notas: list) -> RascunhoSintese:
+        """Texto do relatório escrito pela IA; guardado até chegar uma nova resposta. Se falhar, o relatório sai sem ele."""
+        guardada = self._sinteses.get(id_sessao)
+        if guardada and guardada[0] == len(perguntas):
+            return guardada[1]
+        material = {
+            "notas_por_competencia": [{"competencia": n.competencia, "nota": n.nota} for n in notas],
+            "perguntas": [
+                {"competencia": p.competencia, "nota": p.nota, "feedback": p.feedback} for p in perguntas
+            ],
+        }
+        try:
+            saida = self.sintetizador.run(json.dumps(material, ensure_ascii=False)).content
+            sintese = saida if isinstance(saida, RascunhoSintese) else RascunhoSintese.model_validate_json(str(saida))
+        except Exception:
+            return RascunhoSintese()
+        self._sinteses[id_sessao] = (len(perguntas), sintese)
+        return sintese
 
     def historico_simulacao(self, id_sessao: str) -> list[dict]:
         estado = self._estado_simulacao(id_sessao)
@@ -372,6 +417,9 @@ class Servico:
         vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
         cv = Curriculo.model_validate(estado["curriculo"]) if estado.get("curriculo") else None
         mensagens = [m for m in self.coach.get_chat_history(session_id=id_sessao) if m.role in ("user", "assistant") and m.content]
+        guardado = self._planos.get(id_sessao)
+        if guardado and guardado[0] == len(mensagens):
+            return guardado[1]
         conversa = [{"papel": m.role, "texto": m.content} for m in mensagens]
         fala_formando = "\n".join(str(m.content) for m in mensagens if m.role == "user")
         prompt = _contexto(vaga, cv) + "\n\nConversa (JSON):\n" + json.dumps(conversa, ensure_ascii=False)
@@ -384,8 +432,10 @@ class Servico:
                 rascunho = RascunhoPlano.model_validate_json(str(rascunho))
             problemas = verificar_plano(rascunho, fala_formando, cv)
             if not problemas:
-                return PlanoPreparacaoEntrevista(
+                plano = PlanoPreparacaoEntrevista(
                     cabecalho=novo_cabecalho(MODULO, vaga.cabecalho.id_formando),
                     id_vaga=vaga.vaga.id_vaga, **rascunho.model_dump(),
                 )
+                self._planos[id_sessao] = (len(mensagens), plano)
+                return plano
         raise ErroFidelidade(problemas)

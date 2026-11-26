@@ -76,6 +76,20 @@ class RascunhoPergunta(BaseModel):
         return " ".join(str(v).split()) or "Competência da vaga"
 
 
+class ComentarioCompetencia(BaseModel):
+    competencia: str
+    comentario: str
+
+
+class RascunhoSintese(BaseModel):
+    """Síntese escrita pelo modelo a partir das notas e dos feedbacks já calculados (sem números novos)."""
+
+    pontos_fortes: list[str] = Field(default_factory=list)
+    pontos_melhorar: list[str] = Field(default_factory=list)
+    recomendacoes: list[str] = Field(default_factory=list)
+    comentarios: list[ComentarioCompetencia] = Field(default_factory=list)
+
+
 class IniciarSimulacao(BaseModel):
     vaga_alvo: VagaAlvo
     curriculo: Optional[Curriculo] = None
