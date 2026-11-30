@@ -1,0 +1,99 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "preparador_entrevistas",
+    "gerado_em": "2026-11-30T11:47:11.491312-03:00",
+    "id_formando": "f02"
+  },
+  "id_vaga": "vf02",
+  "perguntas": [
+    {
+      "pergunta": "Conte uma situação em que você desenvolveu ou manteve uma API REST em Python.",
+      "tipo": "tecnica",
+      "competencia": "Desenvolvimento e manutenção de APIs REST com Python/Django",
+      "o_que_se_avalia": "Experiência prática, uso de frameworks, boas práticas de design e validação de dados",
+      "resposta_formando": "Situação: API para controle de pedidos de uma pequena loja, feita em Python, para o site consultar o estoque.\nTarefa: fiz a parte de cadastro e consulta de produtos.\nAção: usei o Django REST Framework e validei os dados de entrada para não cadastrar produto repetido.\nResultado: site passou a mostrar o estoque certo.",
+      "feedback": "Feedback: boa clareza ao descrever a situação, a tarefa e a ação. Falta detalhar mais o impacto da solução (por exemplo, tempo de resposta, satisfação do cliente) e mencionar eventuais desafios que precisou superar."
+    },
+    {
+      "pergunta": "Fale sobre um momento em que escreveu testes automatizados para garantir a qualidade do código.",
+      "tipo": "tecnica",
+      "competencia": "Testes automatizados em Python",
+      "o_que_se_avalia": "Conhecimento de frameworks de teste, cobertura e boas práticas de TDD/BDD",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Descreva como você lidou com um bug crítico em produção e quais foram os passos para corrigi‑lo.",
+      "tipo": "situacional",
+      "competencia": "Resolução de incidentes e debugging",
+      "o_que_se_avalia": "Capacidade de diagnóstico, priorização e comunicação durante crises",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Explique como você costuma participar de revisões de código e o que busca melhorar nelas.",
+      "tipo": "comportamental",
+      "competencia": "Colaboração e revisão de código",
+      "o_que_se_avalia": "Atitude colaborativa, foco em qualidade e aprendizado mútuo",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você prioriza tarefas quando tem múltiplas demandas simultâneas?",
+      "tipo": "comportamental",
+      "competencia": "Gestão de tempo e prioridades",
+      "o_que_se_avalia": "Organização, uso de metodologias (Kanban, Scrum) e comunicação de prazos",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "O que lhe atrai na Nimbus Tecnologia e como você se vê contribuindo aqui?",
+      "tipo": "sobre_empresa",
+      "competencia": "Alinhamento cultural e motivação",
+      "o_que_se_avalia": "Entendimento da empresa, valores e visão de futuro",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Cite um exemplo de aprendizado recente (ex.: Docker ou AWS) e como pretende aplicá‑lo no trabalho.",
+      "tipo": "situacional",
+      "competencia": "Proatividade e aprendizado contínuo",
+      "o_que_se_avalia": "Iniciativa em novas tecnologias e capacidade de transferência de conhecimento",
+      "resposta_formando": null,
+      "feedback": null
+    }
+  ],
+  "topicos_revisao": [
+    "Python intermediário: sintaxe avançada, comprehensions, tratamento de exceções, performance",
+    "Django: arquitetura MTV, middleware, signals, autenticação",
+    "Django REST Framework: Serializers, ViewSets, Routers, permissions",
+    "SQL: consultas SELECT, JOINs, índices, otimização, PostgreSQL e SQLite",
+    "Testes automatizados: unittest, pytest, coverage, testes de integração e de API (APITestCase)",
+    "Docker: criação de Dockerfile, docker-compose, boas práticas de containerização",
+    "AWS básico: EC2, S3, RDS, conceitos de IAM e deploy de aplicações",
+    "REST API design: princípios REST, versionamento, tratamento de erros, documentação (OpenAPI/Swagger)",
+    "Git: branches, pull requests, rebasing, resolução de conflitos",
+    "Boas práticas de código: PEP8, linting, refatoração"
+  ],
+  "perguntas_ao_entrevistador": [
+    "Qual a stack completa que a equipe de backend utiliza atualmente?",
+    "Como é o processo de integração e entrega contínua (CI/CD) na Nimbus?",
+    "Qual a expectativa de crescimento técnico para um desenvolvedor júnior nos próximos 12 meses?",
+    "Como a equipe lida com revisões de código e quais são os critérios de aprovação?",
+    "A empresa oferece apoio ou incentivo para certificações em AWS ou Docker?",
+    "Quais são os principais desafios de negócios que a equipe de backend está tentando resolver hoje?"
+  ],
+  "checklist": [
+    "Revisar o currículo e portfólio (GitHub) para falar com confiança",
+    "Imprimir duas cópias do currículo e da lista de projetos",
+    "Preparar exemplos STAR para cada competência da vaga",
+    "Revisar os tópicos técnicos listados (Python, Django, DRF, SQL, testes, Docker, AWS)",
+    "Ensaiar respostas às perguntas previstas, inclusive a que já praticou",
+    "Selecionar roupas adequadas ao ambiente presencial (business casual)",
+    "Confirmar horário, endereço e plano de rota para chegar com 10 minutos de antecedência",
+    "Levar bloco de anotações e caneta para anotar informações e perguntas",
+    "Carregar o celular e levar documentos de identidade, caso solicitado",
+    "Preparar e revisar as perguntas que pretende fazer ao entrevistador"
+  ]
+}

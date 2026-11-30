@@ -1,0 +1,68 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "preparador_entrevistas",
+    "gerado_em": "2026-11-30T11:40:31.107105-03:00",
+    "id_formando": "f03"
+  },
+  "id_vaga": "vf03",
+  "perguntas": [
+    {
+      "pergunta": "Como você configuraria um ambiente Docker para rodar um serviço web, incluindo a criação do Dockerfile e o comando de execução?",
+      "tipo": "tecnica",
+      "competencia": "Docker",
+      "resposta": "Faria um Dockerfile com uma imagem base, copiaria o código, instalaria as dependências e definiria o comando que inicia o serviço. Depois construiria a imagem com docker build e rodaria com docker run, expondo a porta com -p.",
+      "nota": 7,
+      "feedback": "Mantenha a estrutura geral que descreve os passos essenciais (Dockerfile base, cópia do código, instalação de dependências, comando de start, build e run com -p). Para melhorar, inclua detalhes como a escolha da imagem base (ex.: python:3.9‑slim), exemplos de instruções Dockerfile (FROM, WORKDIR, COPY, RUN, CMD) e explique por que cada passo é necessário, além de mencionar boas práticas ou alternativas."
+    },
+    {
+      "pergunta": "Como você configuraria um job no cron para executar diariamente um script de backup e garantir que, em caso de falha, seja enviado um e‑mail de notificação?",
+      "tipo": "tecnica",
+      "competencia": "Linux",
+      "resposta": "Editaria o crontab com uma linha para rodar o script de backup todo dia em um horário fixo. Para a falha, faria o script verificar o código de saída e enviar um e-mail com o comando mail quando der erro.",
+      "nota": 7,
+      "feedback": "Mantenha a ideia de inserir a linha no crontab e de checar o código de saída para enviar e‑mail em caso de erro. Para melhorar, detalhe o comando crontab completo (ex.: `0 2 * * * /caminho/backup.sh`), explique como capturar falhas (usando `|| mail ...` ou verificando `$?` no script), mencione a variável `MAILTO` ou configuração do cliente de e‑mail, e considere aspectos como PATH, logs e alternativas de notificação."
+    },
+    {
+      "pergunta": "Como você utilizaria o Git para versionar e gerenciar alterações em um script de backup, incluindo a criação de branches, commits e merges?",
+      "tipo": "tecnica",
+      "competencia": "Git",
+      "resposta": "Criaria um repositório para o script, uma branch para cada mudança e commits pequenos com mensagens claras. Quando estiver pronto, faria o merge na main, preferindo abrir um Pull Request no GitHub.",
+      "nota": 7,
+      "feedback": "A resposta está correta e cobre os passos básicos (repositório, branches, commits claros e merge via Pull Request). Mantenha a clareza e a menção ao uso de PRs. Para melhorar, inclua mais detalhes sobre a estratégia de ramificação, como criar e nomear branches, boas práticas de mensagens de commit, uso de tags para versões do script, resolução de conflitos e possíveis alternativas (por exemplo, rebase ou uso de hooks)."
+    }
+  ],
+  "notas_competencia": [
+    {
+      "competencia": "Docker",
+      "nota": 7.0,
+      "comentario": "Docker: mantém a estrutura geral dos passos essenciais, porém necessita de mais detalhes técnicos."
+    },
+    {
+      "competencia": "Linux",
+      "nota": 7.0,
+      "comentario": "Linux: apresenta a ideia de usar crontab e checar a saída, mas falta especificar a sintaxe completa e aspectos operacionais."
+    },
+    {
+      "competencia": "Git",
+      "nota": 7.0,
+      "comentario": "Git: responde corretamente com passos básicos e Pull Requests, mas pode aprofundar nas boas práticas de ramificação e commits."
+    }
+  ],
+  "nota_geral": 7.0,
+  "pontos_fortes": [
+    "Mantém a estrutura geral dos passos essenciais em Docker.",
+    "Apresenta a ideia correta de usar crontab e checar o código de saída em Linux.",
+    "Cobre os passos básicos do workflow Git, incluindo Pull Requests."
+  ],
+  "pontos_melhorar": [
+    "Detalhar a escolha da imagem base e instruções específicas do Dockerfile.",
+    "Incluir o comando crontab completo, captura de falhas e configuração de e‑mail.",
+    "Explicar a estratégia de ramificação, mensagens de commit e uso de tags no Git."
+  ],
+  "recomendacoes": [
+    "Estudar Dockerfile (FROM, WORKDIR, COPY, RUN, CMD) e boas práticas de construção.",
+    "Praticar a criação de jobs crontab completos com tratamento de erro e logs.",
+    "Revisar modelos de branching Git, convenções de mensagens e uso de rebase/hooks."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "preparador_entrevistas",
+    "gerado_em": "2026-11-30T11:33:13.439157-03:00",
+    "id_formando": "f02"
+  },
+  "id_vaga": "vf02",
+  "perguntas": [
+    {
+      "pergunta": "Descreva como você implementaria uma API REST em Django para gerenciar agendamentos de salas, incluindo a lógica para evitar conflitos de horário entre reservas.",
+      "tipo": "tecnica",
+      "competencia": "Desenvolvimento de APIs REST em Python",
+      "resposta": "Criaria um modelo Reserva com sala, início e fim. Antes de salvar, validaria no serializer se já existe reserva da mesma sala no mesmo horário e, se existir, devolveria erro 400. Usaria o Django REST Framework.",
+      "nota": 7,
+      "feedback": "Mantenha a ideia central de criar um modelo Reserva e validar conflitos no serializer, além do uso do Django REST Framework. Para melhorar, detalhe como detectar sobreposições de horário (ex.: consulta com filtros de início/fim), descreva os endpoints (list, create, update, delete), mostre como configurar viewsets/routers, trate casos de borda, inclua considerações de transações ou constraints no banco e forneça exemplos de código ou respostas de erro mais específicas."
+    },
+    {
+      "pergunta": "Como você escreveria testes automatizados para garantir que a API de agendamento de salas rejeita reservas que entram em conflito de horário?",
+      "tipo": "tecnica",
+      "competencia": "Testes automatizados",
+      "resposta": "Criaria uma reserva e tentaria criar outra da mesma sala no mesmo horário, esperando erro 400. Também testaria um horário livre, que deve ser aceito. Usaria o APITestCase do Django REST Framework.",
+      "nota": 7,
+      "feedback": "Mantenha a ideia central de criar uma reserva e tentar outra com horário conflitante, verificando o erro 400, e o uso do APITestCase do Django REST Framework. Para melhorar, detalhe o setup (criação de dados de teste, uso de factories), explique por que o erro 400 é esperado, inclua casos de borda (início/fim de intervalo, reservas simultâneas), valide mensagens de erro específicas e descreva limpeza ou isolamento dos testes."
+    },
+    {
+      "pergunta": "Como você configuraria um container Docker para rodar sua API Django, incluindo a criação do Dockerfile e um arquivo docker‑compose que incorpore o banco de dados necessário?",
+      "tipo": "tecnica",
+      "competencia": "Docker",
+      "resposta": "Faria um Dockerfile com imagem do Python, instalaria as dependências do requirements.txt e rodaria o servidor do Django. No docker-compose, colocaria dois serviços: a API e um banco PostgreSQL, ligados pela mesma rede, com as senhas em variáveis de ambiente.",
+      "nota": 7,
+      "feedback": "A resposta está correta ao indicar a criação de um Dockerfile baseado em Python, a instalação das dependências e a execução do servidor Django, bem como a definição de dois serviços (API e PostgreSQL) no docker‑compose com rede compartilhada e variáveis de ambiente para senhas. Contudo, falta detalhamento (ex.: comandos específicos no Dockerfile, definição de WORKDIR, cópia de arquivos, exposição de portas, uso de volumes, comando CMD, e possíveis considerações sobre migrações ou dependências entre serviços). Acrescente esses detalhes e exemplos práticos para alcançar uma resposta completa."
+    }
+  ],
+  "notas_competencia": [
+    {
+      "competencia": "Desenvolvimento de APIs REST em Python",
+      "nota": 7.0,
+      "comentario": "Boa estrutura inicial, mas falta detalhar endpoints e lógica de detecção de conflitos"
+    },
+    {
+      "competencia": "Testes automatizados",
+      "nota": 7.0,
+      "comentario": "Cobertura de caso básico, porém o setup e casos de borda precisam ser aprofundados"
+    },
+    {
+      "competencia": "Docker",
+      "nota": 7.0,
+      "comentario": "Dockerfile funcional, porém carece de detalhes e boas práticas de configuração"
+    }
+  ],
+  "nota_geral": 7.0,
+  "pontos_fortes": [
+    "Desenvolve a ideia central da solução usando Django REST Framework",
+    "Apresenta testes funcionais com APITestCase para validar regras de negócio",
+    "Consegue criar Dockerfile e docker‑compose básico para API e banco"
+  ],
+  "pontos_melhorar": [
+    "Detalhar a detecção de sobreposições de horário e especificar endpoints REST",
+    "Ampliar o setup de testes, incluindo factories, casos de borda e isolamento",
+    "Enriquecer o Dockerfile com comandos precisos, volumes, CMD e migrações"
+  ],
+  "recomendacoes": [
+    "Estudar filtros de intervalo e constraints no Django para evitar conflitos",
+    "Praticar escrita de testes avançados usando factory_boy e validar mensagens de erro",
+    "Revisar boas práticas de Dockerfile e docker‑compose, adicionando WORKDIR, COPY, EXPOSE e dependências de serviço"
+  ]
+}

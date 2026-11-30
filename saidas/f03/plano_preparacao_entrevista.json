@@ -1,0 +1,108 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "preparador_entrevistas",
+    "gerado_em": "2026-11-30T11:56:26.724894-03:00",
+    "id_formando": "f03"
+  },
+  "id_vaga": "vf03",
+  "perguntas": [
+    {
+      "pergunta": "Fale sobre sua experiência com administração de servidores Linux",
+      "tipo": "tecnica",
+      "competencia": "Linux",
+      "o_que_se_avalia": "Conhecimento prático em administração de servidores Linux, gerenciamento de serviços, permissões e troubleshooting",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você automatiza tarefas rotineiras?",
+      "tipo": "tecnica",
+      "competencia": "Automação / Shell script",
+      "o_que_se_avalia": "Uso de scripts (bash, Python) para automatizar rotinas, boas práticas e versionamento",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Descreva um momento em que solucionou um problema de rede",
+      "tipo": "situacional",
+      "competencia": "Redes de computadores",
+      "o_que_se_avalia": "Capacidade de diagnóstico, aplicação de conhecimentos de TCP/IP, subnetting, VLANs etc.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Conte uma situação onde trabalhou com contêineres Docker",
+      "tipo": "tecnica",
+      "competencia": "Docker",
+      "o_que_se_avalia": "Experiência prática com criação de imagens, Dockerfile, volumes, redes e docker‑compose",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você lida quando precisa aprender uma nova tecnologia, como Kubernetes?",
+      "tipo": "situacional",
+      "competencia": "Aprendizado autodidata",
+      "o_que_se_avalia": "Capacidade de buscar informação, testar em ambiente controlado e aplicar o conhecimento ao trabalho",
+      "resposta_formando": "Quando preciso aprender algo novo, leio a documentação e testo em um projeto pequeno antes de usar no trabalho. Foi no estágio, quando precisei usar uma ferramenta que eu ainda não conhecia. Li a documentação e fui testando até conseguir entregar a tarefa. Consegui entregar a tarefa. Não tenho número de resultado.",
+      "feedback": "Mantenha a clareza de que buscou a documentação e testou antes de aplicar; porém, detalhe mais o contexto (qual era o projeto ou necessidade) e o impacto da entrega (por exemplo, melhoria de processo ou tempo economizado)."
+    },
+    {
+      "pergunta": "Dê um exemplo de colaboração em equipe usando Git",
+      "tipo": "tecnica",
+      "competencia": "Git",
+      "o_que_se_avalia": "Uso de branches, pull requests, resolução de conflitos e trabalho colaborativo",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Por que você quer estagiar na Horizonte Cloud?",
+      "tipo": "sobre_empresa",
+      "competencia": "Motivação / Fit cultural",
+      "o_que_se_avalia": "Alinhamento com a missão da empresa, interesse em nuvem e desenvolvimento profissional",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Relate uma experiência de suporte ao usuário que exigiu comunicação clara",
+      "tipo": "comportamental",
+      "competencia": "Comunicação",
+      "o_que_se_avalia": "Capacidade de explicar termos técnicos, empatia e resolução de problemas com usuários finais",
+      "resposta_formando": null,
+      "feedback": null
+    }
+  ],
+  "topicos_revisao": [
+    "Comandos avançados e gerenciamento de serviços Linux (systemd, user management)",
+    "Fundamentos de redes: TCP/IP, sub‑netting, DNS, DHCP, VLANs",
+    "Docker: criação de Dockerfile, docker‑compose, volumes, redes de contêineres",
+    "Git: fluxo de trabalho branching, pull request, resolução de conflitos",
+    "Shell scripting (bash) – loops, variáveis, tratamento de erros",
+    "Conceitos básicos de Kubernetes (pods, deployments, services)",
+    "Noções de Terraform (providers, recursos, estado)",
+    "Python básico para scripts de automação",
+    "Princípios de segurança em servidores (firewall, atualizações, permissões)",
+    "Monitoramento básico (logs, métricas) e backup"
+  ],
+  "perguntas_ao_entrevistador": [
+    "Qual é a stack de tecnologia que a equipe de infraestrutura e DevOps utiliza atualmente?",
+    "Quais são as principais ferramentas de CI/CD adotadas pela empresa?",
+    "Existe um plano de desenvolvimento para estagiários em termos de certificações na nuvem?",
+    "Quais são os maiores desafios de infraestrutura que a Horizonte Cloud está enfrentando hoje?",
+    "Como a empresa organiza a colaboração entre as equipes de desenvolvimento e de operações?",
+    "Há projetos em que o estagiário poderia atuar desde o primeiro dia?",
+    "Qual é a expectativa de aprendizado em Kubernetes e Terraform durante o estágio?"
+  ],
+  "checklist": [
+    "Revisar currículo, projetos e certificações",
+    "Preparar respostas no formato STAR para as perguntas listadas",
+    "Testar conexão de internet, áudio e câmera",
+    "Ambiente silencioso e bem iluminado",
+    "Ter bloco de notas e caneta para anotar informações",
+    "Vestimenta casual‑profissional",
+    "Documentos de identificação à mão",
+    "Link da vaga e e‑mail de contato do recrutador aberto",
+    "Anotar perguntas para o entrevistador",
+    "Respirar fundo, manter postura confiante e sorrir"
+  ]
+}
