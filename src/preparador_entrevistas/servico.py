@@ -20,7 +20,7 @@ from carreira_contratos import (
     novo_cabecalho,
 )
 
-from .fidelidade import verificar_plano, verificar_vaga
+from .fidelidade import limpar_nao_fieis, verificar_plano, verificar_vaga
 from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano, RascunhoSintese, RascunhoVaga, _simples
 from .notas import nota_geral, notas_por_competencia, proxima_dificuldade
 
@@ -498,4 +498,14 @@ class Servico:
                 )
                 self._planos[id_sessao] = (len(mensagens), plano)
                 return plano
-        raise ErroFidelidade(problemas)
+        # O modelo insistiu em inventar: em vez de travar o plano, apaga a resposta inventada das perguntas
+        # que o formando não trabalhou (a pergunta fica no plano, sem resposta) e confere de novo.
+        rascunho = limpar_nao_fieis(rascunho, fala_formando, cv)
+        if verificar_plano(rascunho, fala_formando, cv):
+            raise ErroFidelidade(problemas)
+        plano = PlanoPreparacaoEntrevista(
+            cabecalho=novo_cabecalho(MODULO, vaga.cabecalho.id_formando),
+            id_vaga=vaga.vaga.id_vaga, **rascunho.model_dump(),
+        )
+        self._planos[id_sessao] = (len(mensagens), plano)
+        return plano

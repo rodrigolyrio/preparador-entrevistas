@@ -47,12 +47,13 @@ def test_plano_corrige_invencao(fabrica, cv, vaga):
     assert modelo.chamadas == 4
 
 
-def test_plano_desiste_apos_tentativas(fabrica, cv, vaga):
+def test_plano_apaga_resposta_inventada_apos_tentativas(fabrica, cv, vaga):
     inventado = rascunho_plano("Trabalhei cinco anos na Google como engenheira de machine learning sênior.")
-    servico, _ = fabrica("Olá", inventado, inventado)
+    servico, _ = fabrica("Olá", inventado, inventado, inventado)
     id_sessao, _ = servico.iniciar(vaga, cv)
-    with pytest.raises(ErroFidelidade):
-        servico.plano(id_sessao)
+    plano = servico.plano(id_sessao)
+    # a pergunta continua no plano, mas sem a resposta inventada
+    assert plano.perguntas and all(p.resposta_formando is None and p.feedback is None for p in plano.perguntas)
 
 
 def test_sessao_inexistente(fabrica):
