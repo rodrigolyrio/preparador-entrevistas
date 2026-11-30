@@ -96,6 +96,8 @@ class Servico:
                 "Trabalhe UMA pergunta por vez. Peça que o formando conte a experiência dele e faça no máximo duas perguntas curtas por mensagem para completar a estrutura situação, tarefa, ação e resultado.",
                 "Nunca dê exemplos com fatos, números, ferramentas ou resultados como se fossem do formando. Ao pedir um dado que falta, faça uma pergunta aberta, sem sugerir a resposta.",
                 "Quando o formando responder, dê feedback curto (o que manter e o que melhorar) e, só com o que ele disse, mostre a resposta reorganizada em situação, tarefa, ação e resultado.",
+                "Na resposta reorganizada, cada item só pode reescrever palavras do próprio formando. Se ele não disse algo (ação, ferramenta, resultado, revisão, aprovação, ausência de problemas), escreva 'não informado' naquele item. Nunca complete com o que seria plausível.",
+                "No feedback, diga o que falta em termos gerais (por exemplo, 'faltou detalhar a ação'), sem citar ferramentas, ações ou resultados específicos que o formando não mencionou. Não escreva comentários entre parênteses na sua fala.",
                 "Quando o formando pedir, indique tópicos técnicos a revisar com perguntas rápidas sobre cada um, sugira perguntas para ele fazer ao entrevistador e monte o checklist do dia da entrevista.",
                 "A vaga e o currículo (se houver) estão no estado da sessão; use-os como única fonte de informações sobre o formando. Não atribua a uma experiência atividades de outra.",
             ] + REGRAS,
