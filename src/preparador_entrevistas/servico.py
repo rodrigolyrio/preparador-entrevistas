@@ -8,6 +8,7 @@ from typing import Optional, Union
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
 from agno.models.base import Model
+from agno.run.base import RunStatus
 from pydantic import ValidationError
 
 from carreira_contratos import (
@@ -19,8 +20,8 @@ from carreira_contratos import (
     novo_cabecalho,
 )
 
-from .fidelidade import verificar_plano
-from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano, RascunhoSintese, _simples
+from .fidelidade import verificar_plano, verificar_vaga
+from .modelos import RascunhoAvaliacao, RascunhoPergunta, RascunhoPlano, RascunhoSintese, RascunhoVaga, _simples
 from .notas import nota_geral, notas_por_competencia, proxima_dificuldade
 
 MODULO = "preparador_entrevistas"
@@ -28,6 +29,7 @@ ID_AGENTE_COACH = "preparador-coach"
 ID_AGENTE_ENTREVISTADOR = "preparador-entrevistador"
 ID_AGENTE_AVALIADOR = "preparador-avaliador"
 ID_AGENTE_SINTETIZADOR = "preparador-sintetizador"
+ID_AGENTE_LEITOR_VAGA = "preparador-leitor-vaga"
 
 REGRAS = [
     "Escreva em português do Brasil, com tom respeitoso e encorajador.",
@@ -41,6 +43,10 @@ class ErroFidelidade(RuntimeError):
     def __init__(self, problemas: list[str]):
         super().__init__("; ".join(problemas))
         self.problemas = problemas
+
+
+class ErroModelo(RuntimeError):
+    """O provedor de IA falhou mesmo depois das novas tentativas (por exemplo, limite de requisições 429)."""
 
 
 class SessaoInexistente(KeyError):
@@ -146,6 +152,20 @@ class Servico:
             output_schema=RascunhoAvaliacao,
             **comum,
         )
+        self.leitor_vaga = Agent(
+            id=ID_AGENTE_LEITOR_VAGA,
+            name="Leitor de vagas",
+            description="Transforma o texto de uma vaga colado pelo formando em uma vaga estruturada.",
+            instructions=[
+                "Você recebe o texto de uma vaga de emprego ou estágio.",
+                "Extraia somente o que está no texto; não invente título, empresa, cidade, requisitos nem benefícios.",
+                "Se o texto não disser a cidade, use 'Não informada'. Se não disser o regime, use presencial; se não disser o nível, use junior.",
+                "Em requisitos, marque obrigatorio=true para o que é exigido e false para o que é desejável ou diferencial.",
+                "Escreva em português do Brasil.",
+            ],
+            output_schema=RascunhoVaga,
+            **comum,
+        )
         self.sintetizador = Agent(
             id=ID_AGENTE_SINTETIZADOR,
             name="Sintetizador do relatório",
@@ -163,12 +183,50 @@ class Servico:
             **comum,
         )
 
+    @staticmethod
+    def _rodar(agente: Agent, *args, **kwargs):
+        """Executa o agente e transforma a falha do provedor (depois das novas tentativas) em ErroModelo.
+
+        O Agno não lança exceção quando as tentativas se esgotam: devolve a execução com status de erro e a
+        mensagem no lugar da resposta. Sem esta checagem, o texto do erro seria tratado como resposta da IA.
+        """
+        saida = agente.run(*args, **kwargs)
+        if saida.status == RunStatus.error:
+            raise ErroModelo(str(saida.content or "falha desconhecida do provedor de IA"))
+        return saida
+
+    # ------------------------------------------------------------ vaga em texto
+
+    def vaga_do_texto(self, texto: str, id_formando: str) -> VagaAlvo:
+        """F1: monta a VagaAlvo a partir do texto colado, conferindo em código que nada foi inventado."""
+        problemas: list[str] = []
+        for _ in range(self.tentativas_fidelidade):
+            entrada = texto if not problemas else texto + "\n\nCorrija estes problemas da versão anterior:\n- " + "\n- ".join(problemas)
+            saida = self._rodar(self.leitor_vaga, entrada).content
+            rascunho = saida if isinstance(saida, RascunhoVaga) else RascunhoVaga.model_validate_json(str(saida))
+            problemas = verificar_vaga(rascunho, texto)
+            if not problemas:
+                return VagaAlvo.model_validate({
+                    "cabecalho": novo_cabecalho(MODULO, id_formando).model_dump(mode="json"),
+                    "vaga": {"id_vaga": f"v-{uuid.uuid4().hex[:8]}", **rascunho.model_dump(mode="json")},
+                })
+        raise ErroFidelidade(problemas)
+
+    def resolver_entrada(self, entrada) -> tuple[VagaAlvo, Optional[Curriculo]]:
+        """Devolve a vaga (do JSON ou do texto colado) e o currículo de uma Entrada das rotas."""
+        if entrada.vaga_alvo is not None:
+            return entrada.vaga_alvo, entrada.curriculo
+        id_formando = entrada.id_formando or (entrada.curriculo.cabecalho.id_formando if entrada.curriculo else None)
+        if not id_formando:
+            raise ValueError("Com vaga_texto, informe id_formando ou envie o currículo.")
+        return self.vaga_do_texto(entrada.vaga_texto, id_formando), entrada.curriculo
+
     # ------------------------------------------------------------- conversação
 
     def iniciar(self, vaga: VagaAlvo, cv: Optional[Curriculo] = None) -> tuple[str, str]:
         id_sessao = str(uuid.uuid4())
         estado = {"vaga_alvo": vaga.model_dump(mode="json"), "curriculo": cv.model_dump(mode="json") if cv else None}
-        saida = self.coach.run(
+        saida = self._rodar(self.coach, 
             "Olá! Quero me preparar para esta entrevista. Analise a vaga e liste as perguntas prováveis.",
             session_id=id_sessao, session_state=estado,
         )
@@ -176,7 +234,7 @@ class Servico:
 
     def conversar(self, id_sessao: str, mensagem: str) -> str:
         self._estado(id_sessao)
-        return str(self.coach.run(mensagem, session_id=id_sessao).content)
+        return str(self._rodar(self.coach, mensagem, session_id=id_sessao).content)
 
     def _estado(self, id_sessao: str) -> dict:
         if self.coach.get_session(session_id=id_sessao) is None:
@@ -212,7 +270,7 @@ class Servico:
             + "\n\nInicie uma simulação com uma pergunta de entrevista de dificuldade media."
             + "\nEscolha uma competência relevante da vaga."
         )
-        saida = self.entrevistador.run(
+        saida = self._rodar(self.entrevistador, 
             prompt,
             session_id=_id_sim(id_sessao),
             session_state=estado,
@@ -267,7 +325,7 @@ class Servico:
             + "\nResposta do formando:\n"
             + resposta
         )
-        saida = self.avaliador.run(prompt_avaliacao)
+        saida = self._rodar(self.avaliador, prompt_avaliacao)
         rascunho = saida.content
         if not isinstance(rascunho, RascunhoAvaliacao):
             rascunho = RascunhoAvaliacao.model_validate_json(str(rascunho))
@@ -299,7 +357,7 @@ class Servico:
                 + dificuldade
                 + "\nFaça a próxima pergunta da simulação, sobre uma competência ainda não explorada."
             )
-            saida = self.entrevistador.run(prompt, session_id=_id_sim(id_sessao))
+            saida = self._rodar(self.entrevistador, prompt, session_id=_id_sim(id_sessao))
             atual = _pergunta_estruturada(saida.content, dificuldade)
             atual["dificuldade"] = dificuldade  # decidida pelo código
             proxima_pergunta = atual["pergunta"]
@@ -351,7 +409,7 @@ class Servico:
             ],
         }
         try:
-            saida = self.sintetizador.run(json.dumps(material, ensure_ascii=False)).content
+            saida = self._rodar(self.sintetizador, json.dumps(material, ensure_ascii=False)).content
             sintese = saida if isinstance(saida, RascunhoSintese) else RascunhoSintese.model_validate_json(str(saida))
         except Exception:
             return RascunhoSintese()
@@ -427,7 +485,7 @@ class Servico:
         problemas: list[str] = []
         for _ in range(self.tentativas_fidelidade):
             entrada = prompt if not problemas else prompt + "\n\nCorrija estes problemas da versão anterior:\n- " + "\n- ".join(problemas)
-            rascunho = self.extrator.run(entrada).content
+            rascunho = self._rodar(self.extrator, entrada).content
             if not isinstance(rascunho, RascunhoPlano):
                 rascunho = RascunhoPlano.model_validate_json(str(rascunho))
             problemas = verificar_plano(rascunho, fala_formando, cv)
