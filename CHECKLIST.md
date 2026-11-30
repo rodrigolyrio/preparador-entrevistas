@@ -85,9 +85,9 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 - [x] **F8. Memória e histórico das simulações**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
   Responsável: Vinicius
-- [ ] **Conectar a interface gráfica do AgentOS**  
+- [x] **Conectar a interface gráfica do AgentOS**  
   Pronto quando: o painel os.agno.com ou a Agent UI mostra o agente e as sessões.  
-  Responsável: 
+  Responsável: Rodrigo
 - [x] **Tratar o erro de limite de requisições (HTTP 429)**  
   Pronto quando: o módulo espera e tenta de novo, sem quebrar.  
   Responsável: Rodrigo
