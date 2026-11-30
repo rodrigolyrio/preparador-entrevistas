@@ -63,7 +63,7 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 
 - [ ] **F1. Entrada da vaga (JSON ou texto colado)**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
+  Responsável: Rodrigo
 - [ ] **F2. Perguntas prováveis**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
   Responsável: 
@@ -91,12 +91,12 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 - [x] **Tratar o erro de limite de requisições (HTTP 429)**  
   Pronto quando: o módulo espera e tenta de novo, sem quebrar.  
   Responsável: Rodrigo
-- [ ] **Escrever testes automatizados das partes feitas em código (cálculos, conversões, validações e rotas)**  
+- [x] **Escrever testes automatizados das partes feitas em código (cálculos, conversões, validações e rotas)**  
   Pronto quando: pytest passa, com testes que não dependem do modelo de linguagem.  
-  Responsável: 
-- [ ] **Gerar as saídas dos formandos f02 e f03 e gravá-las em saidas/f02/ e saidas/f03/**  
+  Responsável: Rodrigo
+- [x] **Gerar as saídas dos formandos f02 e f03 e gravá-las em saidas/f02/ e saidas/f03/**  
   Pronto quando: o verificador mostra "Aprovado" para os três formandos.  
-  Responsável: 
+  Responsável: Rodrigo
 
 ## Fase 4 — Avaliação, relatório e apresentação — entrega final: 11/12/2026
 
