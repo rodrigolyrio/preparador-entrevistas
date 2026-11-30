@@ -3,9 +3,9 @@
 import unicodedata
 from typing import Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
-from carreira_contratos import Curriculo, PerguntaPreparo, VagaAlvo
+from carreira_contratos import Curriculo, NivelVaga, PerguntaPreparo, Regime, Requisito, VagaAlvo
 
 
 class RascunhoPlano(BaseModel):
@@ -18,10 +18,32 @@ class RascunhoPlano(BaseModel):
 
 
 class Entrada(BaseModel):
-    """Corpo das rotas do contrato: a vaga-alvo e, opcionalmente, o currículo."""
+    """Corpo das rotas do contrato: a vaga-alvo (JSON ou texto colado) e, opcionalmente, o currículo."""
 
-    vaga_alvo: VagaAlvo
+    vaga_alvo: Optional[VagaAlvo] = None
+    vaga_texto: Optional[str] = Field(default=None, description="Texto da vaga colado pelo formando (alternativa ao JSON).")
     curriculo: Optional[Curriculo] = None
+    id_formando: Optional[str] = Field(default=None, description="Obrigatório com vaga_texto quando não há currículo.")
+
+    @model_validator(mode="after")
+    def _uma_vaga(self):
+        if bool(self.vaga_alvo) == bool(self.vaga_texto and self.vaga_texto.strip()):
+            raise ValueError("Envie a vaga em exatamente um formato: vaga_alvo (JSON) ou vaga_texto (texto colado).")
+        return self
+
+
+class RascunhoVaga(BaseModel):
+    """Vaga extraída de um texto colado (sem id nem cabeçalho, que o código acrescenta)."""
+
+    titulo: str = Field(description="Título da vaga, como aparece no texto.")
+    empresa: str = Field(description="Nome da empresa, como aparece no texto.")
+    cidade: str = Field(default="Não informada", description="Cidade da vaga; 'Não informada' se o texto não disser.")
+    regime: Regime = Field(default="presencial", description="presencial, hibrido ou remoto; presencial se o texto não disser.")
+    nivel: NivelVaga = Field(default="junior", description="estagio, trainee, junior, pleno ou senior.")
+    descricao: str = Field(description="Resumo da vaga com as informações do texto.")
+    requisitos: list[Requisito] = Field(default_factory=list)
+    responsabilidades: list[str] = Field(default_factory=list)
+    beneficios: list[str] = Field(default_factory=list)
 
 
 class SessaoIniciada(BaseModel):
@@ -90,9 +112,7 @@ class RascunhoSintese(BaseModel):
     comentarios: list[ComentarioCompetencia] = Field(default_factory=list)
 
 
-class IniciarSimulacao(BaseModel):
-    vaga_alvo: VagaAlvo
-    curriculo: Optional[Curriculo] = None
+class IniciarSimulacao(Entrada):
     numero_perguntas: int = Field(default=5, ge=1, le=20)
 
 

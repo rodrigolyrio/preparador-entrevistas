@@ -88,9 +88,9 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 - [ ] **Conectar a interface gráfica do AgentOS**  
   Pronto quando: o painel os.agno.com ou a Agent UI mostra o agente e as sessões.  
   Responsável: 
-- [ ] **Tratar o erro de limite de requisições (HTTP 429)**  
+- [x] **Tratar o erro de limite de requisições (HTTP 429)**  
   Pronto quando: o módulo espera e tenta de novo, sem quebrar.  
-  Responsável: 
+  Responsável: Rodrigo
 - [ ] **Escrever testes automatizados das partes feitas em código (cálculos, conversões, validações e rotas)**  
   Pronto quando: pytest passa, com testes que não dependem do modelo de linguagem.  
   Responsável: 

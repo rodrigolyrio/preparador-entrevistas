@@ -5,7 +5,7 @@ import unicodedata
 
 from carreira_contratos import Curriculo
 
-from .modelos import RascunhoPlano
+from .modelos import RascunhoPlano, RascunhoVaga
 
 LIMIAR_COBERTURA = 0.6  # fração mínima das palavras de uma resposta que precisa vir do formando ou do currículo
 
@@ -31,4 +31,19 @@ def verificar_plano(rascunho: RascunhoPlano, fala_formando: str, cv: Curriculo |
         palavras = _tokens(p.resposta_formando)
         if palavras and len(palavras & fonte) / len(palavras) < LIMIAR_COBERTURA:
             problemas.append(f"A resposta da pergunta \"{p.pergunta}\" contém informações que o formando não relatou nem constam no currículo.")
+    return problemas
+
+
+def verificar_vaga(rascunho: RascunhoVaga, texto: str) -> list[str]:
+    """A vaga extraída só pode conter o que está no texto colado (título, empresa e requisitos)."""
+    fonte = _tokens(texto, 2)
+    problemas = []
+    for rotulo, valor in (("título", rascunho.titulo), ("empresa", rascunho.empresa)):
+        palavras = _tokens(valor, 2)
+        if palavras and len(palavras & fonte) / len(palavras) < LIMIAR_COBERTURA:
+            problemas.append(f"O {rotulo} \"{valor}\" não consta no texto da vaga.")
+    for r in rascunho.requisitos:
+        palavras = _tokens(r.descricao, 3)
+        if palavras and len(palavras & fonte) / len(palavras) < LIMIAR_COBERTURA:
+            problemas.append(f"O requisito \"{r.descricao}\" não consta no texto da vaga.")
     return problemas
