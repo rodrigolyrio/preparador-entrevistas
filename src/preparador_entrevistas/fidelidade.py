@@ -34,6 +34,22 @@ def verificar_plano(rascunho: RascunhoPlano, fala_formando: str, cv: Curriculo |
     return problemas
 
 
+def limpar_nao_fieis(rascunho: RascunhoPlano, fala_formando: str, cv: Curriculo | None = None) -> RascunhoPlano:
+    """Apaga resposta e feedback das perguntas cuja resposta não vem do formando nem do currículo.
+
+    Usado quando o modelo insiste em inventar: a pergunta continua no plano, só sem a resposta inventada.
+    """
+    fonte = _tokens(fala_formando) | _tokens(texto_do_curriculo(cv))
+    for p in rascunho.perguntas:
+        if not p.resposta_formando:
+            continue
+        palavras = _tokens(p.resposta_formando)
+        if palavras and len(palavras & fonte) / len(palavras) < LIMIAR_COBERTURA:
+            p.resposta_formando = None
+            p.feedback = None
+    return rascunho
+
+
 def verificar_vaga(rascunho: RascunhoVaga, texto: str) -> list[str]:
     """A vaga extraída só pode conter o que está no texto colado (título, empresa e requisitos)."""
     fonte = _tokens(texto, 2)
