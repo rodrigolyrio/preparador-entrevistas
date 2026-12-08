@@ -1,0 +1,491 @@
+{
+  "versao": 1,
+  "descricao": "Banco de perguntas rápidas por habilidade, usado na indicação de tópicos a revisar (F4). Cada habilidade tem uma pergunta de nível básico, intermediário e avançado, com a resposta de referência para o coach conferir o que o formando responder.",
+  "habilidades": [
+    {
+      "habilidade": "SQL",
+      "aliases": [
+        "sql",
+        "consulta",
+        "group by",
+        "join",
+        "postgresql",
+        "mysql",
+        "sql server"
+      ],
+      "topico_revisao": "agregações, GROUP BY, junções e subconsultas",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre WHERE e HAVING?",
+          "resposta_referencia": "WHERE filtra linhas antes do agrupamento; HAVING filtra grupos depois das agregações."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Qual a diferença entre INNER JOIN e LEFT JOIN? Dê um exemplo de quando usar cada um.",
+          "resposta_referencia": "INNER JOIN devolve só as linhas com correspondência nas duas tabelas; LEFT JOIN mantém todas as da esquerda, com nulos onde não há correspondência (por exemplo, clientes sem pedidos)."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Para que servem funções de janela, como ROW_NUMBER e SUM com OVER? Dê um exemplo.",
+          "resposta_referencia": "Calculam sobre um conjunto de linhas relacionadas sem colapsar as linhas; por exemplo, ranking por região ou total acumulado."
+        }
+      ]
+    },
+    {
+      "habilidade": "Python",
+      "aliases": [
+        "python",
+        "pandas",
+        "dataframe"
+      ],
+      "topico_revisao": "estruturas de dados, pandas e tratamento de dados",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre lista e dicionário?",
+          "resposta_referencia": "Lista é uma sequência ordenada acessada por posição; dicionário associa chaves a valores e é acessado pela chave."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Como você trata valores ausentes em um DataFrame do pandas?",
+          "resposta_referencia": "Identifica com isna, e decide entre remover (dropna), preencher (fillna com média, mediana ou valor fixo) ou manter, conforme a natureza do dado e o impacto na análise."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que são geradores em Python e quando usá-los?",
+          "resposta_referencia": "Funções com yield que produzem valores sob demanda, sem carregar tudo na memória; úteis para grandes volumes de dados ou fluxos."
+        }
+      ]
+    },
+    {
+      "habilidade": "Power BI",
+      "aliases": [
+        "power bi",
+        "powerbi",
+        "painel",
+        "dashboard"
+      ],
+      "topico_revisao": "modelagem em estrela, medidas DAX e boas práticas de painéis",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "O que é um modelo em esquema estrela e por que usá-lo no Power BI?",
+          "resposta_referencia": "Uma tabela fato central ligada a tabelas dimensão; simplifica os relacionamentos, melhora o desempenho e facilita os filtros."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Como criar uma medida de ticket médio no Power BI?",
+          "resposta_referencia": "Com uma medida DAX que divide o faturamento total pela contagem de pedidos, por exemplo DIVIDE(SUM(Vendas[Valor]), DISTINCTCOUNT(Vendas[Pedido]))."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como você melhoraria o desempenho de um relatório lento no Power BI?",
+          "resposta_referencia": "Reduzir colunas e cardinalidade, usar esquema estrela, preferir medidas a colunas calculadas, limitar visuais por página e analisar com o Performance Analyzer."
+        }
+      ]
+    },
+    {
+      "habilidade": "DAX",
+      "aliases": [
+        "dax",
+        "medida"
+      ],
+      "topico_revisao": "contexto de filtro, CALCULATE e medidas",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre coluna calculada e medida?",
+          "resposta_referencia": "Coluna calculada é avaliada linha a linha e armazenada no modelo; medida é calculada na hora, conforme o contexto de filtro, sem ocupar espaço por linha."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que faz a função CALCULATE?",
+          "resposta_referencia": "Avalia uma expressão modificando o contexto de filtro, aplicando, trocando ou removendo filtros."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que são contexto de linha e contexto de filtro, e o que é a transição de contexto?",
+          "resposta_referencia": "Contexto de linha itera linha a linha; contexto de filtro restringe as tabelas; o CALCULATE converte o contexto de linha em contexto de filtro, o que se chama transição de contexto."
+        }
+      ]
+    },
+    {
+      "habilidade": "Excel",
+      "aliases": [
+        "excel",
+        "planilha",
+        "tabela dinamica"
+      ],
+      "topico_revisao": "fórmulas de busca, tabelas dinâmicas e Power Query",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre referência relativa e absoluta em uma fórmula?",
+          "resposta_referencia": "A relativa muda quando a fórmula é copiada; a absoluta, marcada com $, permanece fixa."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Quando você usaria PROCV ou XLOOKUP, e qual a limitação do PROCV?",
+          "resposta_referencia": "Para buscar um valor por chave em outra tabela; o PROCV só busca à direita da coluna-chave e depende da posição das colunas, o que o XLOOKUP resolve."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como você usaria tabelas dinâmicas para analisar um conjunto grande de dados?",
+          "resposta_referencia": "Resumindo por categorias com agregações, filtrando com segmentações, atualizando a partir da fonte e usando Power Query para limpar os dados antes."
+        }
+      ]
+    },
+    {
+      "habilidade": "Estatística",
+      "aliases": [
+        "estatistica",
+        "media",
+        "mediana",
+        "desvio padrao",
+        "teste de hipotese"
+      ],
+      "topico_revisao": "média, mediana, desvio padrão e testes de hipótese",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre média e mediana, e quando a mediana é mais indicada?",
+          "resposta_referencia": "A média é a soma dividida pela quantidade; a mediana é o valor central; a mediana é mais robusta quando há valores extremos."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que o desvio padrão mede?",
+          "resposta_referencia": "A dispersão dos valores em torno da média: quanto maior, mais espalhados estão os dados."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que significa um p-valor de 0,03 em um teste de hipótese?",
+          "resposta_referencia": "Se a hipótese nula fosse verdadeira, a chance de observar um resultado tão extremo seria de 3%; não é a probabilidade de a hipótese nula ser verdadeira."
+        }
+      ]
+    },
+    {
+      "habilidade": "Machine Learning",
+      "aliases": [
+        "machine learning",
+        "aprendizado de maquina",
+        "ml",
+        "modelo preditivo"
+      ],
+      "topico_revisao": "tipos de aprendizado, overfitting e métricas de avaliação",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre aprendizado supervisionado e não supervisionado?",
+          "resposta_referencia": "O supervisionado usa dados rotulados para prever; o não supervisionado busca padrões, como grupos, sem rótulos."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que é overfitting e como evitá-lo?",
+          "resposta_referencia": "É quando o modelo se ajusta demais ao treino e generaliza mal; evita-se com validação cruzada, mais dados, regularização e modelos mais simples."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como escolher métricas de avaliação em uma classificação com classes desbalanceadas?",
+          "resposta_referencia": "A acurácia engana; usar precisão, revocação, F1, curva precisão-revocação ou AUC, conforme o custo de cada tipo de erro."
+        }
+      ]
+    },
+    {
+      "habilidade": "Spark",
+      "aliases": [
+        "spark",
+        "apache spark",
+        "pyspark"
+      ],
+      "topico_revisao": "transformações e ações, partições e shuffle",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Para que serve o Apache Spark?",
+          "resposta_referencia": "Para processar grandes volumes de dados de forma distribuída e em memória, com APIs em Python, SQL, Scala e outras."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Qual a diferença entre transformações e ações no Spark?",
+          "resposta_referencia": "Transformações são preguiçosas e só definem o plano; ações, como count ou collect, disparam a execução."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que é shuffle no Spark e como reduzir o seu custo?",
+          "resposta_referencia": "É a redistribuição de dados entre partições pela rede, causada por junções e agrupamentos; reduz-se com broadcast join, filtros antecipados e particionamento adequado."
+        }
+      ]
+    },
+    {
+      "habilidade": "Apache Airflow",
+      "aliases": [
+        "airflow",
+        "apache airflow",
+        "dag",
+        "orquestracao"
+      ],
+      "topico_revisao": "DAGs, tarefas, agendamento e idempotência",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "O que é uma DAG no Airflow?",
+          "resposta_referencia": "Um grafo acíclico dirigido que define as tarefas, suas dependências e o agendamento de um fluxo."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que são operators e sensors no Airflow?",
+          "resposta_referencia": "Operators executam uma ação, como rodar SQL ou um script Python; sensors esperam uma condição, como a chegada de um arquivo, antes de seguir."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que é uma tarefa idempotente e por que isso importa no Airflow?",
+          "resposta_referencia": "Reexecutar com os mesmos parâmetros dá o mesmo resultado, por exemplo sobrescrevendo a partição da data; importa porque tarefas falham, são reexecutadas e preenchidas retroativamente."
+        }
+      ]
+    },
+    {
+      "habilidade": "Git",
+      "aliases": [
+        "git",
+        "github",
+        "versionamento",
+        "controle de versao"
+      ],
+      "topico_revisao": "commits, branches, merge e resolução de conflitos",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre git commit e git push?",
+          "resposta_referencia": "Commit grava as mudanças no repositório local; push envia os commits ao repositório remoto."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Como você resolve um conflito de merge?",
+          "resposta_referencia": "Abre os arquivos em conflito, escolhe ou combina as versões, marca como resolvido, faz o commit e testa."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Qual a diferença entre merge e rebase?",
+          "resposta_referencia": "Merge une os históricos com um commit de junção; rebase reaplica commits sobre outra base, deixando o histórico linear, mas reescreve commits e por isso não se usa em branches compartilhadas."
+        }
+      ]
+    },
+    {
+      "habilidade": "Java",
+      "aliases": [
+        "java"
+      ],
+      "topico_revisao": "orientação a objetos, interfaces e coleções",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "O que é orientação a objetos e quais são os seus pilares?",
+          "resposta_referencia": "Modelar o sistema com objetos; os pilares são encapsulamento, herança, polimorfismo e abstração."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Qual a diferença entre interface e classe abstrata em Java?",
+          "resposta_referencia": "A interface define um contrato e uma classe pode implementar várias; a classe abstrata pode ter estado e comportamento parcial, e só se herda de uma."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como funciona o coletor de lixo (garbage collector) do Java?",
+          "resposta_referencia": "A JVM libera automaticamente a memória de objetos inalcançáveis, em geral por gerações; referências esquecidas ainda causam vazamentos."
+        }
+      ]
+    },
+    {
+      "habilidade": "JavaScript",
+      "aliases": [
+        "javascript",
+        "js",
+        "node",
+        "nodejs"
+      ],
+      "topico_revisao": "escopo, Promises, async/await e event loop",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre var, let e const?",
+          "resposta_referencia": "var tem escopo de função e sofre hoisting; let e const têm escopo de bloco; const não permite reatribuição."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que é uma Promise e como async/await se relaciona com ela?",
+          "resposta_referencia": "Promise representa um valor futuro (pendente, resolvido ou rejeitado); async/await é uma sintaxe para consumi-la de forma sequencial, com try/catch para os erros."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como funciona o event loop do JavaScript?",
+          "resposta_referencia": "Uma única thread executa a pilha; callbacks e microtarefas esperam em filas e entram quando a pilha esvazia, permitindo operações assíncronas sem bloquear."
+        }
+      ]
+    },
+    {
+      "habilidade": "React",
+      "aliases": [
+        "react",
+        "reactjs"
+      ],
+      "topico_revisao": "componentes, props, estado e hooks",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "O que são componentes e props no React?",
+          "resposta_referencia": "Componentes são funções que devolvem interface reutilizável; props são dados passados do pai ao filho, somente leitura."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Para que servem os hooks useState e useEffect?",
+          "resposta_referencia": "useState guarda estado local do componente; useEffect executa efeitos colaterais, como buscar dados, depois da renderização, conforme suas dependências."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como evitar renderizações desnecessárias no React?",
+          "resposta_referencia": "Usar React.memo, useMemo e useCallback onde a medição mostrar ganho, chaves estáveis em listas, estado no nível adequado e componentes menores."
+        }
+      ]
+    },
+    {
+      "habilidade": "APIs REST",
+      "aliases": [
+        "api rest",
+        "apis rest",
+        "api restful",
+        "rest api",
+        "api",
+        "rest",
+        "http"
+      ],
+      "topico_revisao": "métodos HTTP, códigos de status e segurança",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Quais são os principais métodos HTTP e para que servem?",
+          "resposta_referencia": "GET lê, POST cria, PUT ou PATCH atualiza e DELETE remove."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que significam os códigos de status 200, 201, 400, 404 e 500?",
+          "resposta_referencia": "200 é sucesso; 201, recurso criado; 400, requisição inválida; 404, não encontrado; 500, erro no servidor."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como você versionaria e protegeria uma API REST?",
+          "resposta_referencia": "Versão na URL ou em cabeçalho para não quebrar clientes; autenticação por token ou OAuth, HTTPS, validação de entrada e limite de requisições."
+        }
+      ]
+    },
+    {
+      "habilidade": "Docker",
+      "aliases": [
+        "docker",
+        "conteiner",
+        "container"
+      ],
+      "topico_revisao": "imagens, contêineres, Dockerfile e compose",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre imagem e contêiner no Docker?",
+          "resposta_referencia": "A imagem é o modelo imutável com a aplicação e suas dependências; o contêiner é uma instância dessa imagem em execução."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Para que servem o Dockerfile e o docker-compose?",
+          "resposta_referencia": "O Dockerfile descreve como construir a imagem; o compose define e sobe vários contêineres com suas redes e volumes."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como reduzir o tamanho e melhorar a segurança de uma imagem Docker?",
+          "resposta_referencia": "Imagens base enxutas, multi-stage build, ordenar as camadas para aproveitar o cache, não rodar como root e não embutir segredos na imagem."
+        }
+      ]
+    },
+    {
+      "habilidade": "Linux",
+      "aliases": [
+        "linux",
+        "shell",
+        "terminal",
+        "bash"
+      ],
+      "topico_revisao": "comandos básicos, permissões e diagnóstico de processos",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Para que servem os comandos ls, cd, grep e chmod?",
+          "resposta_referencia": "ls lista arquivos; cd muda de diretório; grep procura texto; chmod altera permissões."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Como você descobre qual processo está consumindo mais CPU e como o encerra?",
+          "resposta_referencia": "Com top ou htop (ou ps); encerra com kill pelo PID, usando kill -9 só quando necessário."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "Como você investigaria um serviço que não inicia em um servidor Linux?",
+          "resposta_referencia": "Ver o status com systemctl, ler os logs com journalctl, checar portas, permissões e variáveis de ambiente, e tentar reproduzir o erro."
+        }
+      ]
+    },
+    {
+      "habilidade": "Testes de software",
+      "aliases": [
+        "testes de software",
+        "teste de software",
+        "testes automatizados",
+        "teste",
+        "testes",
+        "pytest",
+        "junit"
+      ],
+      "topico_revisao": "testes unitários, de integração e mocks",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Qual a diferença entre teste unitário e teste de integração?",
+          "resposta_referencia": "O unitário verifica uma unidade isolada; o de integração verifica a colaboração entre componentes."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "O que é um mock e quando usá-lo?",
+          "resposta_referencia": "Um objeto que simula uma dependência, como API, banco ou serviço, para isolar o que está sendo testado e tornar o teste rápido e determinístico."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que é cobertura de testes e por que 100% não garante qualidade?",
+          "resposta_referencia": "É a proporção do código executada pelos testes; não garante que as verificações sejam adequadas nem que os casos de borda estejam cobertos."
+        }
+      ]
+    },
+    {
+      "habilidade": "Scrum",
+      "aliases": [
+        "scrum",
+        "agil",
+        "agile",
+        "metodos ageis"
+      ],
+      "topico_revisao": "papéis, eventos e artefatos",
+      "perguntas": [
+        {
+          "nivel": "basico",
+          "pergunta": "Quais são os papéis e os eventos do Scrum?",
+          "resposta_referencia": "Papéis: Product Owner, Scrum Master e Desenvolvedores; eventos: Sprint, planejamento, reunião diária, revisão e retrospectiva."
+        },
+        {
+          "nivel": "intermediario",
+          "pergunta": "Qual a diferença entre Product Backlog e Sprint Backlog?",
+          "resposta_referencia": "O Product Backlog é a lista ordenada de tudo o que o produto pode precisar; o Sprint Backlog é o que foi selecionado para a sprint, com o plano para entregar."
+        },
+        {
+          "nivel": "avancado",
+          "pergunta": "O que o time deve fazer ao perceber que não vai cumprir a meta da sprint?",
+          "resposta_referencia": "Dar transparência imediata ao Product Owner, renegociar o escopo sem mudar a meta e aprender na retrospectiva; a sprint não é prolongada."
+        }
+      ]
+    }
+  ]
+}
