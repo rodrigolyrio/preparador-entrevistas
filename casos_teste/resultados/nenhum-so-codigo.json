@@ -1,0 +1,482 @@
+{
+  "modelo": "nenhum (so-codigo)",
+  "executado_em": "2026-12-09T16:25:56",
+  "so_codigo": true,
+  "casos_registrados_em": "2026-12-08",
+  "sha256_casos": "e3ad736a476ae582dc36435440a4e99383fd1199005154ed7b046779095337e0",
+  "resultados": [
+    {
+      "id": "CT05",
+      "grupo": "B",
+      "metrica": "qualidade_f4_f5_codigo",
+      "tipo": "material_codigo",
+      "descricao": "F4 com currículo f01: tópicos ordenados com a lacuna obrigatória (Power BI) primeiro, obrigatórios atendidos depois, desejáveis por último; idioma fica de fora.",
+      "observado": {
+        "topicos": [
+          "Power BI",
+          "SQL",
+          "Python",
+          "Estatística",
+          "Apache Airflow",
+          "Git"
+        ],
+        "perguntas_ao_entrevistador": [
+          "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+          "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+          "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+          "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+          "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+          "Quais são os próximos passos do processo seletivo e os prazos?"
+        ],
+        "checklist": [
+          "Reler a vaga de Analista de Dados Júnior na Vértice Logística S.A. e os requisitos obrigatórios: SQL, Python, Power BI, Estatística.",
+          "Revisar os projetos e experiências do currículo que você pode citar: Painel de indicadores de matrícula, Classificador de chamados, Bolsista de iniciação científica, Monitora de Banco de Dados.",
+          "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+          "Revisar os tópicos técnicos: Power BI, SQL, Python, Estatística, Apache Airflow, Git.",
+          "Pesquisar o site e as redes da Vértice Logística S.A. para entender o ramo e o que a empresa faz.",
+          "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+          "Confirmar com a empresa se a entrevista será online ou presencial; se for online, testar câmera, microfone e conexão; se for presencial, planejar o trajeto até Vitória - ES.",
+          "Revisar vocabulário técnico em Inglês, porque a vaga menciona o idioma.",
+          "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+        ]
+      },
+      "checagens": [
+        {
+          "nome": "tópicos e ordem",
+          "ok": true,
+          "observado": [
+            "Power BI",
+            "SQL",
+            "Python",
+            "Estatística",
+            "Apache Airflow",
+            "Git"
+          ],
+          "esperado": [
+            "Power BI",
+            "SQL",
+            "Python",
+            "Estatística",
+            "Apache Airflow",
+            "Git"
+          ],
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "motivos (lacuna/reforço)",
+          "ok": true,
+          "observado": [
+            "lacuna",
+            "reforco",
+            "reforco",
+            "reforco",
+            "lacuna",
+            "reforco"
+          ],
+          "esperado": [
+            "lacuna",
+            "reforco",
+            "reforco",
+            "reforco",
+            "lacuna",
+            "reforco"
+          ],
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "perguntas rápidas por tópico",
+          "ok": true,
+          "observado": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "esperado": "2 em cada",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "não inclui Inglês",
+          "ok": true,
+          "observado": [
+            "Power BI",
+            "SQL",
+            "Python",
+            "Estatística",
+            "Apache Airflow",
+            "Git"
+          ],
+          "esperado": "sem Inglês",
+          "categoria": "saida_incoerente"
+        }
+      ],
+      "passou": true,
+      "categoria_falha": null,
+      "segundos": 0.01
+    },
+    {
+      "id": "CT06",
+      "grupo": "B",
+      "metrica": "qualidade_f4_f5_codigo",
+      "tipo": "material_codigo",
+      "descricao": "F4 sem currículo: nada é presumido sobre o formando; ordem da vaga (obrigatórios, depois desejáveis) e todos os motivos como reforço.",
+      "observado": {
+        "topicos": [
+          "SQL",
+          "Python",
+          "Power BI",
+          "Estatística",
+          "Git",
+          "Apache Airflow"
+        ],
+        "perguntas_ao_entrevistador": [
+          "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+          "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+          "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+          "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+          "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+          "Quais são os próximos passos do processo seletivo e os prazos?"
+        ],
+        "checklist": [
+          "Reler a vaga de Analista de Dados Júnior na Vértice Logística S.A. e os requisitos obrigatórios: SQL, Python, Power BI, Estatística.",
+          "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+          "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+          "Revisar os tópicos técnicos: SQL, Python, Power BI, Estatística, Git, Apache Airflow.",
+          "Pesquisar o site e as redes da Vértice Logística S.A. para entender o ramo e o que a empresa faz.",
+          "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+          "Confirmar com a empresa se a entrevista será online ou presencial; se for online, testar câmera, microfone e conexão; se for presencial, planejar o trajeto até Vitória - ES.",
+          "Revisar vocabulário técnico em Inglês, porque a vaga menciona o idioma.",
+          "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+        ]
+      },
+      "checagens": [
+        {
+          "nome": "tópicos e ordem",
+          "ok": true,
+          "observado": [
+            "SQL",
+            "Python",
+            "Power BI",
+            "Estatística",
+            "Git",
+            "Apache Airflow"
+          ],
+          "esperado": [
+            "SQL",
+            "Python",
+            "Power BI",
+            "Estatística",
+            "Git",
+            "Apache Airflow"
+          ],
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "motivos (lacuna/reforço)",
+          "ok": true,
+          "observado": [
+            "reforco",
+            "reforco",
+            "reforco",
+            "reforco",
+            "reforco",
+            "reforco"
+          ],
+          "esperado": [
+            "reforco",
+            "reforco",
+            "reforco",
+            "reforco",
+            "reforco",
+            "reforco"
+          ],
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "perguntas rápidas por tópico",
+          "ok": true,
+          "observado": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "esperado": "2 em cada",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "não inclui Inglês",
+          "ok": true,
+          "observado": [
+            "SQL",
+            "Python",
+            "Power BI",
+            "Estatística",
+            "Git",
+            "Apache Airflow"
+          ],
+          "esperado": "sem Inglês",
+          "categoria": "saida_incoerente"
+        }
+      ],
+      "passou": true,
+      "categoria_falha": null,
+      "segundos": 0.0
+    },
+    {
+      "id": "CT07",
+      "grupo": "B",
+      "metrica": "qualidade_f4_f5_codigo",
+      "tipo": "material_codigo",
+      "descricao": "F5 para a vaga vf01 (híbrida, 3 responsabilidades): 6 perguntas ao entrevistador ancoradas em dados da vaga.",
+      "observado": {
+        "topicos": [
+          "Power BI",
+          "SQL",
+          "Python",
+          "Estatística",
+          "Apache Airflow",
+          "Git"
+        ],
+        "perguntas_ao_entrevistador": [
+          "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+          "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+          "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+          "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+          "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+          "Quais são os próximos passos do processo seletivo e os prazos?"
+        ],
+        "checklist": [
+          "Reler a vaga de Analista de Dados Júnior na Vértice Logística S.A. e os requisitos obrigatórios: SQL, Python, Power BI, Estatística.",
+          "Revisar os projetos e experiências do currículo que você pode citar: Painel de indicadores de matrícula, Classificador de chamados, Bolsista de iniciação científica, Monitora de Banco de Dados.",
+          "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+          "Revisar os tópicos técnicos: Power BI, SQL, Python, Estatística, Apache Airflow, Git.",
+          "Pesquisar o site e as redes da Vértice Logística S.A. para entender o ramo e o que a empresa faz.",
+          "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+          "Confirmar com a empresa se a entrevista será online ou presencial; se for online, testar câmera, microfone e conexão; se for presencial, planejar o trajeto até Vitória - ES.",
+          "Revisar vocabulário técnico em Inglês, porque a vaga menciona o idioma.",
+          "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+        ]
+      },
+      "checagens": [
+        {
+          "nome": "quantidade de perguntas ao entrevistador",
+          "ok": true,
+          "observado": 6,
+          "esperado": "6 a 6",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "pergunta ao entrevistador menciona 'Vértice Logística'",
+          "ok": true,
+          "observado": [
+            "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+            "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+            "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+            "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+            "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+            "Quais são os próximos passos do processo seletivo e os prazos?"
+          ],
+          "esperado": "contém 'Vértice Logística'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "pergunta ao entrevistador menciona 'painéis de indicadores de entregas'",
+          "ok": true,
+          "observado": [
+            "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+            "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+            "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+            "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+            "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+            "Quais são os próximos passos do processo seletivo e os prazos?"
+          ],
+          "esperado": "contém 'painéis de indicadores de entregas'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "pergunta ao entrevistador menciona 'consultas SQL para extração de dados'",
+          "ok": true,
+          "observado": [
+            "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+            "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+            "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+            "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+            "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+            "Quais são os próximos passos do processo seletivo e os prazos?"
+          ],
+          "esperado": "contém 'consultas SQL para extração de dados'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "pergunta ao entrevistador menciona 'remotos'",
+          "ok": true,
+          "observado": [
+            "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+            "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+            "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+            "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+            "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+            "Quais são os próximos passos do processo seletivo e os prazos?"
+          ],
+          "esperado": "contém 'remotos'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "pergunta ao entrevistador menciona 'processo seletivo'",
+          "ok": true,
+          "observado": [
+            "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+            "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?",
+            "Como é, no dia a dia, a atividade de \"escrever consultas SQL para extração de dados\"?",
+            "Como funciona a divisão entre os dias presenciais e remotos na equipe?",
+            "Como funciona o acompanhamento e o feedback para quem está começando na equipe?",
+            "Quais são os próximos passos do processo seletivo e os prazos?"
+          ],
+          "esperado": "contém 'processo seletivo'",
+          "categoria": "saida_incoerente"
+        }
+      ],
+      "passou": true,
+      "categoria_falha": null,
+      "segundos": 0.0
+    },
+    {
+      "id": "CT08",
+      "grupo": "B",
+      "metrica": "qualidade_f4_f5_codigo",
+      "tipo": "material_codigo",
+      "descricao": "Checklist do dia para a vaga remota vx02 (kit) sem currículo: item de câmera e conexão, sem item de trajeto, com orientação de separar experiências e requisitos obrigatórios listados.",
+      "observado": {
+        "topicos": [
+          "Python",
+          "Machine Learning",
+          "SQL",
+          "Spark"
+        ],
+        "perguntas_ao_entrevistador": [
+          "O que a Atlântico Seguros S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+          "Como a equipe se comunica e acompanha o trabalho à distância?",
+          "Qual o nível de autonomia esperado e como são tomadas as decisões técnicas na equipe?",
+          "Quais são os próximos passos do processo seletivo e os prazos?"
+        ],
+        "checklist": [
+          "Reler a vaga de Cientista de Dados Pleno na Atlântico Seguros S.A. e os requisitos obrigatórios: Python, Machine Learning, SQL.",
+          "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+          "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+          "Revisar os tópicos técnicos: Python, Machine Learning, SQL, Spark.",
+          "Pesquisar o site e as redes da Atlântico Seguros S.A. para entender o ramo e o que a empresa faz.",
+          "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+          "Testar câmera, microfone e conexão de internet antes da entrevista e escolher um local silencioso.",
+          "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+        ]
+      },
+      "checagens": [
+        {
+          "nome": "tópicos e ordem",
+          "ok": true,
+          "observado": [
+            "Python",
+            "Machine Learning",
+            "SQL",
+            "Spark"
+          ],
+          "esperado": [
+            "Python",
+            "Machine Learning",
+            "SQL",
+            "Spark"
+          ],
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "checklist menciona 'câmera'",
+          "ok": true,
+          "observado": [
+            "Reler a vaga de Cientista de Dados Pleno na Atlântico Seguros S.A. e os requisitos obrigatórios: Python, Machine Learning, SQL.",
+            "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+            "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+            "Revisar os tópicos técnicos: Python, Machine Learning, SQL, Spark.",
+            "Pesquisar o site e as redes da Atlântico Seguros S.A. para entender o ramo e o que a empresa faz.",
+            "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+            "Testar câmera, microfone e conexão de internet antes da entrevista e escolher um local silencioso.",
+            "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+          ],
+          "esperado": "contém 'câmera'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "checklist menciona 'Separar de 2 a 3 experiências'",
+          "ok": true,
+          "observado": [
+            "Reler a vaga de Cientista de Dados Pleno na Atlântico Seguros S.A. e os requisitos obrigatórios: Python, Machine Learning, SQL.",
+            "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+            "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+            "Revisar os tópicos técnicos: Python, Machine Learning, SQL, Spark.",
+            "Pesquisar o site e as redes da Atlântico Seguros S.A. para entender o ramo e o que a empresa faz.",
+            "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+            "Testar câmera, microfone e conexão de internet antes da entrevista e escolher um local silencioso.",
+            "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+          ],
+          "esperado": "contém 'Separar de 2 a 3 experiências'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "checklist menciona 'Python, Machine Learning, SQL'",
+          "ok": true,
+          "observado": [
+            "Reler a vaga de Cientista de Dados Pleno na Atlântico Seguros S.A. e os requisitos obrigatórios: Python, Machine Learning, SQL.",
+            "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+            "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+            "Revisar os tópicos técnicos: Python, Machine Learning, SQL, Spark.",
+            "Pesquisar o site e as redes da Atlântico Seguros S.A. para entender o ramo e o que a empresa faz.",
+            "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+            "Testar câmera, microfone e conexão de internet antes da entrevista e escolher um local silencioso.",
+            "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+          ],
+          "esperado": "contém 'Python, Machine Learning, SQL'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "checklist menciona 'caderno'",
+          "ok": true,
+          "observado": [
+            "Reler a vaga de Cientista de Dados Pleno na Atlântico Seguros S.A. e os requisitos obrigatórios: Python, Machine Learning, SQL.",
+            "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+            "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+            "Revisar os tópicos técnicos: Python, Machine Learning, SQL, Spark.",
+            "Pesquisar o site e as redes da Atlântico Seguros S.A. para entender o ramo e o que a empresa faz.",
+            "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+            "Testar câmera, microfone e conexão de internet antes da entrevista e escolher um local silencioso.",
+            "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+          ],
+          "esperado": "contém 'caderno'",
+          "categoria": "saida_incoerente"
+        },
+        {
+          "nome": "checklist não menciona 'trajeto'",
+          "ok": true,
+          "observado": [
+            "Reler a vaga de Cientista de Dados Pleno na Atlântico Seguros S.A. e os requisitos obrigatórios: Python, Machine Learning, SQL.",
+            "Separar de 2 a 3 experiências suas (projetos, monitorias, estágios ou cursos) para usar nas respostas.",
+            "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+            "Revisar os tópicos técnicos: Python, Machine Learning, SQL, Spark.",
+            "Pesquisar o site e as redes da Atlântico Seguros S.A. para entender o ramo e o que a empresa faz.",
+            "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+            "Testar câmera, microfone e conexão de internet antes da entrevista e escolher um local silencioso.",
+            "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos."
+          ],
+          "esperado": "sem 'trajeto'",
+          "categoria": "saida_incoerente"
+        }
+      ],
+      "passou": true,
+      "categoria_falha": null,
+      "segundos": 0.0
+    }
+  ]
+}
