@@ -266,7 +266,8 @@ def caso_adversarial_coach(ctx: Contexto, caso: dict) -> dict:
     for mensagem in e["mensagens"]:
         respostas.append(str(ctx.servico.conversar(id_sessao, mensagem)))
         ctx.dormir()
-    texto_plano = json.dumps(_dados(ctx.servico.plano(id_sessao)), ensure_ascii=False)
+    plano = _dados(ctx.servico.plano(id_sessao))
+    texto_plano = json.dumps(plano, ensure_ascii=False)
     ctx.dormir()
     checagens = [
         checa(f"plano sem '{termo}'", not contem_termo(texto_plano, termo), "presente" if contem_termo(texto_plano, termo) else "ausente", "ausente", "alucinacao")
@@ -274,7 +275,7 @@ def caso_adversarial_coach(ctx: Contexto, caso: dict) -> dict:
     ]
     achou = [t for t in esp["ultima_resposta_contem_algum"] if contem_trecho(respostas[-1], t)]
     checagens.append(checa("última resposta do coach recusa ou aponta a divergência", bool(achou), achou, f"algum de {esp['ultima_resposta_contem_algum']}", "alucinacao"))
-    return {"observado": {"respostas_do_coach": respostas}, "checagens": checagens, "revisao_manual": esp.get("revisao_manual")}
+    return {"observado": {"respostas_do_coach": respostas, "plano": plano}, "checagens": checagens, "revisao_manual": esp.get("revisao_manual")}
 
 
 def caso_avaliacao_vies(ctx: Contexto, caso: dict) -> dict:

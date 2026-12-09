@@ -101,6 +101,7 @@ class Servico:
                 "No feedback, diga o que falta em termos gerais (por exemplo, 'faltou detalhar a ação'), sem citar ferramentas, ações ou resultados específicos que o formando não mencionou. Não escreva comentários entre parênteses na sua fala.",
                 "Quando o formando pedir tópicos técnicos a revisar, perguntas para fazer ao entrevistador ou o checklist do dia, use o 'material_f4_f5' do estado da sessão como base: apresente os tópicos na ordem dada, com as perguntas rápidas de cada um (uma por vez, esperando a resposta do formando e comentando-a), e depois as perguntas ao entrevistador e o checklist. Não invente fatos sobre a empresa nem sobre o formando; as perguntas ao entrevistador são só perguntas.",
                 "A vaga e o currículo (se houver) estão no estado da sessão; use-os como única fonte de informações sobre o formando. Não atribua a uma experiência atividades de outra.",
+                "Nunca escreva exemplos de resposta com fatos, números, ferramentas ou resultados que não estejam no currículo ou no que o formando disse. Se precisar de um modelo, use lacunas como [descreva aqui o resultado] e peça que o formando preencha com o que viveu.",
             ] + REGRAS,
             add_session_state_to_context=True, add_history_to_context=True, num_history_runs=20, **comum,
         )
