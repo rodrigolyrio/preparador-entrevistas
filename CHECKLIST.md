@@ -100,9 +100,9 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 
 ## Fase 4 — Avaliação, relatório e apresentação — entrega final: 11/12/2026
 
-- [ ] **Montar pelo menos 20 casos de teste com o resultado esperado de cada um**  
+- [x] **Montar pelo menos 20 casos de teste com o resultado esperado de cada um**  
   Pronto quando: os casos e os resultados esperados estão no repositório, registrados antes da execução.  
-  Responsável: 
+  Responsável: Myllena
 - [ ] **Executar os casos de teste e calcular as métricas do caderno**  
   Pronto quando: a tabela de resultados está preenchida no relatório.  
   Responsável: 
