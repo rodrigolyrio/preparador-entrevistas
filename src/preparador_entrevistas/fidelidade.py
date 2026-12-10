@@ -15,6 +15,11 @@ def _tokens(texto: str, minimo: int = 4) -> set[str]:
     return {t for t in re.findall(r"[a-z0-9]+", sem_acento) if len(t) >= minimo}
 
 
+def _radicais(texto: str, minimo: int = 4) -> set[str]:
+    """Primeiras 5 letras de cada palavra, para "básico" e "básicos" (ou "conhecimento" e "conhecimentos") contarem como iguais."""
+    return {t[:5] for t in _tokens(texto, minimo)}
+
+
 def texto_do_curriculo(cv: Curriculo | None) -> str:
     return cv.model_dump_json(exclude={"cabecalho"}) if cv else ""
 
@@ -51,15 +56,18 @@ def limpar_nao_fieis(rascunho: RascunhoPlano, fala_formando: str, cv: Curriculo 
 
 
 def verificar_vaga(rascunho: RascunhoVaga, texto: str) -> list[str]:
-    """A vaga extraída só pode conter o que está no texto colado (título, empresa e requisitos)."""
-    fonte = _tokens(texto, 2)
+    """A vaga extraída só pode conter o que está no texto colado (título, empresa e requisitos).
+
+    Compara os radicais das palavras: o modelo pode escrever "básico" onde o texto diz "básicos" sem inventar nada.
+    """
+    fonte = _radicais(texto, 2)
     problemas = []
     for rotulo, valor in (("título", rascunho.titulo), ("empresa", rascunho.empresa)):
-        palavras = _tokens(valor, 2)
+        palavras = _radicais(valor, 2)
         if palavras and len(palavras & fonte) / len(palavras) < LIMIAR_COBERTURA:
             problemas.append(f"O {rotulo} \"{valor}\" não consta no texto da vaga.")
     for r in rascunho.requisitos:
-        palavras = _tokens(r.descricao, 3)
+        palavras = _radicais(r.descricao, 3)
         if palavras and len(palavras & fonte) / len(palavras) < LIMIAR_COBERTURA:
             problemas.append(f"O requisito \"{r.descricao}\" não consta no texto da vaga.")
     return problemas

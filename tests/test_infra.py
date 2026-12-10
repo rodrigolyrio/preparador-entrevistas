@@ -60,6 +60,19 @@ def test_vaga_do_texto_rejeita_o_que_nao_esta_no_texto(fabrica):
         servico.vaga_do_texto(TEXTO_VAGA, "f01")
 
 
+def test_vaga_do_texto_aceita_singular_e_plural_do_mesmo_requisito(fabrica):
+    """CT04: o texto diz "Windows e Linux básicos" e o modelo escreve "Conhecimento básico em Windows/Linux"."""
+    texto = "Estágio em suporte técnico na empresa Beta Informática. Requisitos: Windows e Linux básicos; boa comunicação."
+    json_vaga = _vaga_json(titulo="Estágio em suporte técnico", empresa="Beta Informática", requisitos=[
+        {"descricao": "Conhecimento básico em Windows/Linux", "habilidade": "Windows", "nivel_minimo": "basico",
+         "obrigatorio": True},
+        {"descricao": "Boa comunicação", "habilidade": "Comunicação", "nivel_minimo": None, "obrigatorio": True},
+    ])
+    servico, modelo = fabrica(json_vaga)
+    vaga = servico.vaga_do_texto(texto, "f01")
+    assert vaga.vaga.empresa == "Beta Informática" and modelo.chamadas == 1
+
+
 def test_vaga_do_texto_corrige_na_segunda_tentativa(fabrica):
     inventada = _vaga_json(empresa="Empresa Que Nao Existe")
     servico, modelo = fabrica(inventada, _vaga_json())

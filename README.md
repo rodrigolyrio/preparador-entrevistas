@@ -73,6 +73,15 @@ O que é feito em **código**, e não pela IA: médias de notas por competência
 (nota 8 ou mais sobe um nível, 4 ou menos desce), a checagem de fidelidade (nenhuma experiência inventada), o
 número de perguntas, as datas e os identificadores.
 
+**Tópicos, perguntas ao entrevistador e checklist (F4 e F5):** são calculados em código por `topicos.py`. A escolha e a
+ordem dos tópicos vêm da comparação entre os requisitos da vaga e o currículo, com perguntas rápidas do banco de
+perguntas (`base_conhecimento/banco_perguntas.json`). O módulo completa essas listas no plano quando o modelo as deixa
+curtas e entrega o material ao coach quando o formando o pede. Nada é afirmado sobre o formando além do que está no
+currículo.
+
+**Respostas inventadas:** se o modelo insiste em escrever, na resposta do formando, algo que ele não disse nem consta no
+currículo, o plano mantém a pergunta e apaga só a resposta e o feedback dela, em vez de falhar.
+
 O avaliador recebe somente a pergunta atual, a resposta atual e a rubrica (`base_conhecimento/rubrica_entrevista.md`);
 não vê histórico nem notas anteriores e não considera atributos pessoais. O estado e o histórico das simulações ficam
 em SQLite (`BANCO_SQLITE` no `.env`).
@@ -92,10 +101,23 @@ carreira-verificar preparador_entrevistas --entrada casos_teste/f01/vaga_alvo.js
 Os testes usam um modelo de linguagem roteirizado e não acessam a rede. Um teste adicional usa o kit quando a variável
 `KIT_CAMINHO` aponta para a pasta dele; sem ela, ele é pulado.
 
+## Casos de teste e métricas
+
+`casos_teste/casos.json` tem 23 casos com o resultado esperado, escritos antes da execução. Detalhes em
+`casos_teste/README.md`. Os comandos abaixo rodam dentro do ambiente virtual e usam o kit do professor:
+
+```bash
+python casos_teste/executar_casos.py --kit caminho/do/kit --so-codigo   # sem chave de API (CT05 a CT08)
+python casos_teste/executar_casos.py --kit caminho/do/kit               # todos os casos (usa MODELO_LLM do .env)
+python casos_teste/calcular_metricas.py casos_teste/resultados/<tag>.json --md casos_teste/resultados/<tag>.md
+```
+
+A execução completa faz de 60 a 80 chamadas ao modelo. Os resultados ficam em `casos_teste/resultados/`.
+
 ## Estrutura
 
 - `src/preparador_entrevistas/`: `servico.py` (agentes e regras), `api.py` (rotas e AgentOS), `cli.py`, `modelos.py`,
-  `notas.py`, `fidelidade.py`, `metricas.py`, `config.py`.
+  `notas.py`, `fidelidade.py`, `topicos.py`, `metricas.py`, `config.py`.
 - `saidas/f01/`, `saidas/f02/`, `saidas/f03/`: saídas dos formandos do kit.
-- `casos_teste/`: entradas de exemplo e casos de teste. `base_conhecimento/`: rubrica.
+- `casos_teste/`: entradas de exemplo, os 23 casos de teste, o executor e o cálculo de métricas. `base_conhecimento/`: rubrica.
 - `CHECKLIST.md`: andamento do grupo. `DEMONSTRACAO.md`: roteiro da demonstração.
