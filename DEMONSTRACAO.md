@@ -86,7 +86,16 @@ Em um segundo terminal (com o `(.venv)` ativo, na pasta do projeto), iniciar o s
 python -m preparador_entrevistas.cli servir
 ```
 
-Abrir http://localhost:7777/docs no navegador e usar **um único id de sessão**:
+**Forma rápida (recomendada):** em outro terminal, com o `(.venv)` ativo, na pasta do projeto:
+
+```
+python scripts\demo_rotas.py
+```
+
+O script faz as quatro chamadas abaixo com um único id de sessão e mostra o resultado de cada uma. A resposta usada na
+simulação pode ser trocada com `--resposta "..."`.
+
+**Forma manual:** abrir http://localhost:7777/docs no navegador e usar **um único id de sessão**:
 
 1. `POST /contrato/iniciar`: clicar em **Try it out**, colar o conteúdo do arquivo `casos_teste\f01\corpo_iniciar.json`
    (abrir no Bloco de Notas, `Ctrl+A`, `Ctrl+C`) e **Execute**. Copiar o `id_sessao` da resposta.
