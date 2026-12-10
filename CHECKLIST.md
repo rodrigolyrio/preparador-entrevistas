@@ -61,21 +61,21 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 
 ## Fase 3 — Funcionalidades e testes — meta sugerida: 04/12/2026
 
-- [ ] **F1. Entrada da vaga (JSON ou texto colado)**  
+- [x] **F1. Entrada da vaga (JSON ou texto colado)**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
   Responsável: Rodrigo
-- [ ] **F2. Perguntas prováveis**  
+- [x] **F2. Perguntas prováveis**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
-- [ ] **F3. Construção das respostas com o formando**  
+  Responsável: Myllena
+- [x] **F3. Construção das respostas com o formando**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
-- [ ] **F4. Tópicos técnicos a revisar**  
+  Responsável: Myllena
+- [x] **F4. Tópicos técnicos a revisar**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
-- [ ] **F5. Perguntas ao entrevistador e checklist do dia**  
+  Responsável: Myllena
+- [x] **F5. Perguntas ao entrevistador e checklist do dia**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
-  Responsável: 
+  Responsável: Myllena
 - [x] **F6. Simulação da entrevista**  
   Pronto quando: funciona pela linha de comando e pela interface gráfica, e aparece na tabela de funcionalidades do relatório.  
   Responsável: Vinicius
@@ -103,24 +103,24 @@ Marque cada item com `[x]` quando ele estiver pronto e escreva o nome do respons
 - [x] **Montar pelo menos 20 casos de teste com o resultado esperado de cada um**  
   Pronto quando: os casos e os resultados esperados estão no repositório, registrados antes da execução.  
   Responsável: Myllena
-- [ ] **Executar os casos de teste e calcular as métricas do caderno**  
+- [x] **Executar os casos de teste e calcular as métricas do caderno**  
   Pronto quando: a tabela de resultados está preenchida no relatório.  
-  Responsável: 
-- [ ] **Analisar as falhas encontradas**  
+  Responsável: Myllena
+- [x] **Analisar as falhas encontradas**  
   Pronto quando: a seção de análise de falhas tem exemplos concretos.  
-  Responsável: 
+  Responsável: Rodrigo, Myllena e Vinicius
 - [ ] **Opcional, com bônus: comparar dois modelos de linguagem nos mesmos casos**  
   Pronto quando: a comparação está no relatório.  
   Responsável: 
-- [ ] **Escrever o relatório a partir do modelo do kit**  
+- [x] **Escrever o relatório a partir do modelo do kit**  
   Pronto quando: todas as seções estão preenchidas e as caixas de orientação foram apagadas.  
-  Responsável: 
-- [ ] **Escrever a seção sobre o uso de ferramentas de IA**  
+  Responsável: Rodrigo, Myllena e Vinicius
+- [x] **Escrever a seção sobre o uso de ferramentas de IA**  
   Pronto quando: a seção diz quais ferramentas foram usadas e como o resultado foi conferido.  
-  Responsável: 
-- [ ] **Compilar o relatório e gravar relatorio/relatorio.pdf no repositório**  
+  Responsável: Rodrigo, Myllena e Vinicius
+- [x] **Compilar o relatório e gravar relatorio/relatorio.pdf no repositório**  
   Pronto quando: o PDF tem até 12 páginas, sem contar capa, sumário e referências.  
-  Responsável: 
+  Responsável: Rodrigo
 - [ ] **Preparar a apresentação de 15 minutos com demonstração**  
   Pronto quando: o grupo ensaiou e coube em 15 minutos.  
   Responsável: 
