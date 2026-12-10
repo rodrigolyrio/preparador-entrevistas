@@ -82,7 +82,8 @@ def cmd_simular(args, entrada=input) -> int:
         if texto == "/fim":
             break
         if not texto:
-            continue
+            print("Erro: a resposta não pode estar vazia.", file=sys.stderr)
+            return 2
         avaliacao, proxima, concluida = servico.responder_simulacao(id_sessao, texto)
         print("\n" + avaliacao)
         if concluida:

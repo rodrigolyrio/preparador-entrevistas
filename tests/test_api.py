@@ -62,6 +62,67 @@ def test_sessao_inexistente_da_404(fabrica):
     cliente = TestClient(criar_app(servico))
     assert cliente.get("/contrato/resultado/nao-existe").status_code == 404
     assert cliente.post("/contrato/simulacao/nao-existe/iniciar", json={}).status_code == 404
+    assert cliente.post("/contrato/simulacao/nao-existe/responder", json={"resposta": "oi"}).status_code == 404
+    assert cliente.get("/contrato/simulacao/nao-existe/historico").status_code == 404
+    assert cliente.get("/contrato/simulacao/nao-existe/resultado").status_code == 404
+
+
+@pytest.mark.parametrize("numero_perguntas", [0, 21])
+def test_api_rejeita_numero_de_perguntas_fora_do_limite(fabrica, corpo, numero_perguntas):
+    servico, modelo = fabrica()
+    cliente = TestClient(criar_app(servico))
+
+    resposta = cliente.post(
+        "/contrato/simulacao/iniciar",
+        json={**corpo, "numero_perguntas": numero_perguntas},
+    )
+
+    assert resposta.status_code == 422
+    assert modelo.chamadas == 0
+
+
+@pytest.mark.parametrize("resposta", ["", "   "])
+def test_api_rejeita_resposta_vazia_sem_chamar_avaliador_ou_alterar_historico(
+    fabrica, corpo, vaga, cv, resposta,
+):
+    servico, modelo = fabrica(_pergunta("Como você usa SQL?"))
+    cliente = TestClient(criar_app(servico))
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=1)
+    chamadas = modelo.chamadas
+
+    resultado = cliente.post(
+        f"/contrato/simulacao/{id_sessao}/responder",
+        json={"resposta": resposta},
+    )
+
+    assert resultado.status_code == 422
+    assert modelo.chamadas == chamadas
+    assert cliente.get(f"/contrato/simulacao/{id_sessao}/historico").json()["perguntas"] == []
+
+
+def test_api_resposta_extra_retorna_422_sem_alterar_historico(fabrica, corpo):
+    servico, modelo = fabrica(_pergunta("Como você usa SQL?"), NOTA)
+    cliente = TestClient(criar_app(servico))
+    id_sessao = cliente.post(
+        "/contrato/simulacao/iniciar",
+        json={**corpo, "numero_perguntas": 1},
+    ).json()["id_sessao"]
+    assert cliente.post(
+        f"/contrato/simulacao/{id_sessao}/responder",
+        json={"resposta": "Uso GROUP BY."},
+    ).status_code == 200
+    chamadas = modelo.chamadas
+    historico = cliente.get(f"/contrato/simulacao/{id_sessao}/historico").json()
+
+    resposta_extra = cliente.post(
+        f"/contrato/simulacao/{id_sessao}/responder",
+        json={"resposta": "Esta resposta extra não deve ser avaliada."},
+    )
+
+    assert resposta_extra.status_code == 422
+    assert "já foi concluída" in resposta_extra.json()["detail"]
+    assert modelo.chamadas == chamadas
+    assert cliente.get(f"/contrato/simulacao/{id_sessao}/historico").json() == historico
 
 
 def test_simulacao_sem_respostas_da_422(fabrica, corpo):

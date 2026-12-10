@@ -316,14 +316,17 @@ class Servico:
         id_sessao: str,
         resposta: str,
     ) -> tuple[str, str | None, bool]:
-        estado = self._estado_simulacao(id_sessao)
-        atual = estado.get("pergunta_atual")
-        if not atual:
-            raise ValueError("A simulação não possui uma pergunta atual.")
+        if not resposta.strip():
+            raise ValueError("A resposta não pode estar vazia.")
 
+        estado = self._estado_simulacao(id_sessao)
         avaliadas = estado.get("perguntas_avaliadas", [])
         if len(avaliadas) >= estado["numero_perguntas"]:
             raise ValueError("A simulação já foi concluída.")
+
+        atual = estado.get("pergunta_atual")
+        if not atual:
+            raise ValueError("A simulação não possui uma pergunta atual.")
 
         vaga = VagaAlvo.model_validate(estado["vaga_alvo"])
         cv = Curriculo.model_validate(estado["curriculo"]) if estado.get("curriculo") else None

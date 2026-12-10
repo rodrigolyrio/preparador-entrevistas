@@ -122,3 +122,10 @@ class IniciarSimulacaoDaSessao(BaseModel):
 
 class RespostaSimulacao(BaseModel):
     resposta: str
+
+    @field_validator("resposta")
+    @classmethod
+    def _resposta_nao_vazia(cls, valor: str) -> str:
+        if not valor.strip():
+            raise ValueError("A resposta não pode estar vazia.")
+        return valor

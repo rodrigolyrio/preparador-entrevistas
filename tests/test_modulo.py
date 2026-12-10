@@ -125,6 +125,14 @@ def test_simulacao_curta_avaliada(fabrica, cv, vaga):
     assert len(servico.historico_simulacao(id_sessao)) == 2
 
 
+@pytest.mark.parametrize("numero_perguntas", [0, 21])
+def test_simulacao_rejeita_numero_de_perguntas_fora_do_limite(fabrica, cv, vaga, numero_perguntas):
+    servico, modelo = fabrica()
+    with pytest.raises(ValueError, match="entre 1 e 20"):
+        servico.iniciar_simulacao(vaga, cv, numero_perguntas)
+    assert modelo.chamadas == 0
+
+
 def _pergunta(**campos):
     base = {"pergunta": "Como você usa SQL?", "tipo": "tecnica", "competencia": "SQL"}
     return json.dumps({**base, **campos}, ensure_ascii=False)
@@ -155,6 +163,68 @@ def test_relatorio_sem_respostas_da_erro_claro(fabrica, cv, vaga):
     id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=2)
     with pytest.raises(ValueError, match="Nenhuma pergunta"):
         servico.relatorio_simulacao(id_sessao)
+
+
+@pytest.mark.parametrize("resposta", ["", "   "])
+def test_resposta_vazia_rejeitada_sem_chamar_avaliador_ou_alterar_historico(fabrica, cv, vaga, resposta):
+    servico, modelo = fabrica(_pergunta())
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=1)
+    chamadas = modelo.chamadas
+
+    with pytest.raises(ValueError, match="não pode estar vazia"):
+        servico.responder_simulacao(id_sessao, resposta)
+
+    assert modelo.chamadas == chamadas
+    assert servico.historico_simulacao(id_sessao) == []
+
+
+def test_resposta_extra_rejeitada_com_mensagem_de_simulacao_concluida(fabrica, cv, vaga):
+    nota = json.dumps({"nota": 8, "feedback": "Mantenha a clareza."})
+    servico, modelo = fabrica(_pergunta(), nota)
+    id_sessao, _ = servico.iniciar_simulacao(vaga, cv, numero_perguntas=1)
+    servico.responder_simulacao(id_sessao, "Uso GROUP BY na monitoria.")
+    chamadas = modelo.chamadas
+    historico = servico.historico_simulacao(id_sessao)
+
+    with pytest.raises(ValueError, match="já foi concluída"):
+        servico.responder_simulacao(id_sessao, "Esta resposta não deve ser avaliada.")
+
+    assert modelo.chamadas == chamadas
+    assert servico.historico_simulacao(id_sessao) == historico
+
+
+def test_cli_rejeita_resposta_vazia_com_codigo_2(fabrica, cv, vaga, tmp_path, monkeypatch, capsys):
+    servico, modelo = fabrica(_pergunta())
+    sessoes = []
+    iniciar = servico.iniciar_simulacao
+
+    def iniciar_e_guardar_sessao(*args, **kwargs):
+        id_sessao, pergunta = iniciar(*args, **kwargs)
+        sessoes.append(id_sessao)
+        return id_sessao, pergunta
+
+    monkeypatch.setattr(cli, "ler_entradas", lambda _: (vaga, cv))
+    monkeypatch.setattr(cli, "vaga_final", lambda _servico, _args, v, _cv: v)
+    monkeypatch.setattr(cli, "criar_servico", lambda: (servico, None))
+    monkeypatch.setattr(servico, "iniciar_simulacao", iniciar_e_guardar_sessao)
+    args = cli.argparse.Namespace(
+        entrada=[],
+        vaga_texto=None,
+        id_formando=None,
+        saida=tmp_path / "relatorio.json",
+        perguntas=1,
+    )
+    chamadas = 0
+
+    def resposta_vazia(_):
+        nonlocal chamadas
+        chamadas += 1
+        return "   "
+
+    assert cli.cmd_simular(args, entrada=resposta_vazia) == 2
+    assert "resposta não pode estar vazia" in capsys.readouterr().err
+    assert modelo.chamadas == 1
+    assert servico.historico_simulacao(sessoes[0]) == []
 
 
 def test_prompt_do_entrevistador_nao_cresce_e_nao_repete_perguntas(fabrica, cv, vaga):
