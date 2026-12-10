@@ -2,77 +2,114 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "preparador_entrevistas",
-    "gerado_em": "2026-11-23T20:44:58.381540-03:00",
+    "gerado_em": "2026-12-10T11:02:17.383071-03:00",
     "id_formando": "f01"
   },
   "id_vaga": "vf01",
   "perguntas": [
     {
-      "pergunta": "Como você construiu e manteve painéis de indicadores de entregas em projetos anteriores?",
-      "tipo": "tecnica",
-      "competencia": "Power BI / visualização de dados",
-      "o_que_se_avalia": "Experiência prática com construção, atualização e manutenção de dashboards, escolha de métricas e interpretação de resultados.",
-      "resposta_formando": null,
-      "feedback": null
-    },
-    {
-      "pergunta": "Descreva uma consulta SQL que você escreveu para extrair informações críticas.",
+      "pergunta": "Conte uma experiência em que você usou SQL para extrair dados críticos.",
       "tipo": "tecnica",
       "competencia": "SQL",
-      "o_que_se_avalia": "Capacidade de formular consultas corretas, uso de joins, filtros, agregações e otimização.",
-      "resposta_formando": "Eu explicava como montar a consulta passo a passo e conferia com o aluno se a resposta fazia sentido.",
-      "feedback": "Boa descrição da ação: explicação passo a passo e checagem com o aluno. Ainda falta explicitar o resultado concreto da sua intervenção, como feedback positivo ou sucesso na atividade do aluno."
+      "o_que_se_avalia": "Domínio de SQL, capacidade de formular consultas complexas e entendimento do impacto dos dados extraídos.",
+      "resposta_formando": "Situação: trabalho da faculdade para consultar e juntar tabelas de um banco de dados. Tarefa: precisava extrair informações combinando várias tabelas. Ação: escrevi consultas com JOIN para juntar as tabelas. Resultado: não informado.",
+      "feedback": "Você manteve a situação, a tarefa e a ação de forma clara. Ainda falta mencionar o resultado; como não há detalhe, indique “não informado”."
     },
     {
-      "pergunta": "Fale sobre um momento em que precisou analisar o desempenho de uma operação e quais insights gerou.",
-      "tipo": "situacional",
-      "competencia": "Análise de desempenho / pensamento analítico",
-      "o_que_se_avalia": "Capacidade de identificar métricas relevantes, analisar dados e transformar em recomendações práticas.",
-      "resposta_formando": null,
-      "feedback": null
-    },
-    {
-      "pergunta": "Como você utiliza Python para tratamento e preparação de dados?",
+      "pergunta": "Descreva um projeto onde você utilizou Python para limpar e transformar dados.",
       "tipo": "tecnica",
-      "competencia": "Python / pandas",
-      "o_que_se_avalia": "Uso de bibliotecas para limpeza, transformação e visualização de dados; boas práticas de código.",
+      "competencia": "Python",
+      "o_que_se_avalia": "Habilidade de usar Python e bibliotecas (pandas) para tratamento e limpeza de dados.",
       "resposta_formando": null,
       "feedback": null
     },
     {
-      "pergunta": "Conte uma situação em que teve que aprender ou aplicar uma ferramenta nova (ex.: Power BI, Git).",
-      "tipo": "comportamental",
-      "competencia": "Aprendizado rápido / adaptabilidade",
-      "o_que_se_avalia": "Disposição e método para adquirir novas competências e aplicá‑las em projetos reais.",
+      "pergunta": "Fale sobre um painel de indicadores que você desenvolveu no Power BI.",
+      "tipo": "tecnica",
+      "competencia": "Power BI",
+      "o_que_se_avalia": "Capacidade de criar visualizações interativas, usar DAX e atender às necessidades de negócio.",
       "resposta_formando": null,
       "feedback": null
     },
     {
-      "pergunta": "Como você aplica estatística descritiva em seus projetos de análise de dados?",
+      "pergunta": "Como você aplicou conceitos de estatística descritiva em uma análise?",
       "tipo": "tecnica",
       "competencia": "Estatística",
-      "o_que_se_avalia": "Conhecimento de medidas de tendência central, dispersão, e capacidade de interpretar resultados.",
+      "o_que_se_avalia": "Conhecimento de medidas resumo (média, mediana, desvio‑padrão) e interpretação de resultados.",
       "resposta_formando": null,
       "feedback": null
     },
     {
-      "pergunta": "Por que você quer trabalhar na Vértice Logística e como sua formação contribui para a área de Inteligência Operacional?",
-      "tipo": "sobre_empresa",
-      "competencia": "Alinhamento de carreira",
-      "o_que_se_avalia": "Motivação, conhecimento da empresa e como as habilidades do candidato atendem às necessidades da vaga.",
+      "pergunta": "Relate uma situação em que precisou apoiar uma área operacional na tomada de decisão.",
+      "tipo": "situacional",
+      "competencia": "Comunicação / Análise de negócios",
+      "o_que_se_avalia": "Capacidade de entender necessidades operacionais, analisar dados e apresentar recomendações claras.",
       "resposta_formando": null,
       "feedback": null
     },
     {
-      "pergunta": "Como você utiliza o Git no controle de versões dos seus projetos de análise de dados?",
+      "pergunta": "Você já trabalhou com controle de versão usando Git? Como foi a experiência?",
       "tipo": "tecnica",
       "competencia": "Git",
-      "o_que_se_avalia": "Entendimento de fluxo de trabalho com branches, commits, pull requests e resolução de conflitos.",
+      "o_que_se_avalia": "Uso de versionamento, boas práticas de commit e colaboração em repositórios.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "O que você sabe sobre a Vértice Logística e por que deseja fazer parte da equipe?",
+      "tipo": "sobre_empresa",
+      "competencia": "Fit cultural",
+      "o_que_se_avalia": "Pesquisa sobre a empresa, entendimento do negócio e alinhamento de motivação.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Como você abordaria a criação de um pipeline de dados usando Apache Airflow?",
+      "tipo": "tecnica",
+      "competencia": "Apache Airflow",
+      "o_que_se_avalia": "Conceitos de orquestração, definição de DAGs, gerenciamento de dependências.",
+      "resposta_formando": null,
+      "feedback": null
+    },
+    {
+      "pergunta": "Descreva como você lidaria com um problema de qualidade de dados em um conjunto de entregas.",
+      "tipo": "situacional",
+      "competencia": "Qualidade de Dados",
+      "o_que_se_avalia": "Capacidade de identificar inconsistências, aplicar validações e propor correções.",
       "resposta_formando": null,
       "feedback": null
     }
   ],
-  "topicos_revisao": [],
-  "perguntas_ao_entrevistador": [],
-  "checklist": []
+  "topicos_revisao": [
+    "Power BI: modelagem em estrela, medidas DAX e boas práticas de painéis",
+    "SQL: agregações, GROUP BY, junções e subconsultas",
+    "Python: estruturas de dados, pandas e tratamento de dados",
+    "Estatística: média, mediana, desvio padrão e testes de hipótese",
+    "Apache Airflow: DAGs, tarefas, agendamento e idempotência",
+    "Git: commits, branches, merge e resolução de conflitos",
+    "Leitura de documentação em inglês técnico",
+    "Boas práticas de comunicação de resultados para áreas operacionais"
+  ],
+  "perguntas_ao_entrevistador": [
+    "Quais são os principais KPIs que a equipe de Inteligência Operacional acompanha?",
+    "Como a área de dados colabora com as equipes de operação no dia a dia?",
+    "Qual é a stack de tecnologia atual para ingestão e visualização de dados?",
+    "Existe um plano de treinamento ou mentoria para desenvolvimentos em Airflow e outras ferramentas avançadas?",
+    "O que a Vértice Logística S.A. espera de quem ocupa esta vaga nos primeiros três meses?",
+    "Como é, no dia a dia, a atividade de \"construir e manter painéis de indicadores de entregas\"?"
+  ],
+  "checklist": [
+    "Reler a vaga de Analista de Dados Júnior na Vértice Logística S.A. e os requisitos obrigatórios: SQL, Python, Power BI, Estatística.",
+    "Revisar os projetos e experiências do currículo que você pode citar: Painel de indicadores de matrícula, Classificador de chamados, Bolsista de iniciação científica, Monitora de Banco de Dados.",
+    "Ensaiar em voz alta, com a estrutura situação, tarefa, ação e resultado, ao menos duas respostas comportamentais.",
+    "Revisar os tópicos técnicos: Power BI, SQL, Python, Estatística, Apache Airflow, Git.",
+    "Pesquisar o site e as redes da Vértice Logística S.A. para entender o ramo e o que a empresa faz.",
+    "Escolher de 2 a 3 perguntas para fazer ao entrevistador.",
+    "Confirmar com a empresa se a entrevista será online ou presencial; se for online, testar câmera, microfone e conexão; se for presencial, planejar o trajeto até Vitória - ES.",
+    "Revisar vocabulário técnico em Inglês, porque a vaga menciona o idioma.",
+    "Ter à mão caderno e caneta para anotar as perguntas e os próximos passos.",
+    "Preparar respostas STAR para cada pergunta prevista.",
+    "Ter o currículo e a descrição da vaga à mão.",
+    "Pesquisar sobre a Vértice Logística (serviços, clientes, cultura)."
+  ]
 }
